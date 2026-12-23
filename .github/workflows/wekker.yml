@@ -4,7 +4,7 @@ name: Wekker
 # Normaal doet de geplande taak in Claude dit al. GitHub slaat geplande starts soms over.
 on:
   schedule:
-    - cron: "12,27,42 7-17 * * *"  # UTC, ruim genomen; de uren hieronder zijn Nederlandse tijd
+    - cron: "12,27,42 7-18 * * *"  # UTC, ruim genomen; de uren hieronder zijn Nederlandse tijd
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TZ: Europe/Amsterdam
-      UREN: "09 11 13 15 17 18"
+      UREN: "09 10 11 12 13 14 15 16 17 18 19"
     steps:
       - run: |
           uur=$(date +%H)

@@ -40,7 +40,6 @@ STAAT = MAP / "data" / "staat.json"
 CATALOGUS = "catalogus.csv"  # komt naast staat.json
 AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt een paar keer per dag)"
 TELEGRAM = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
-MAX_LOSSE_BERICHTEN = 12
 VANDAAG = dt.date.today().isoformat()
 
 
@@ -595,6 +594,11 @@ def lijstbericht(kop: str, woningen: list[Woning]) -> list[str]:
 
 # ---------------------------------------------------------------------- ronde
 
+def stuur_lijst(tg: Telegram, kop: str, woningen: list[tuple[str, Woning]]) -> bool:
+    gesorteerd = sorted((w for _, w in woningen), key=lambda w: w.prijs)
+    return all(tg.stuur(t) for t in lijstbericht(kop, gesorteerd))
+
+
 def laad_staat() -> dict:
     basis = {"gemeld": {}, "afgevallen": {}, "vingerafdrukken": {}, "bronnen": {}, "straten": {}}
     if STAAT.exists():
@@ -780,25 +784,22 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> i
     for _, w in nieuw + start:
         geef_opmerkingen(w, f, w.bronregels)
 
-    # Nieuwe bron: het bestaande aanbod komt in één overzicht, niet als losse meldingen.
+    # Eén nieuwe woning: een bericht met knop. Meer tegelijk: samen in één bericht.
+    # Van een nieuwe site komt het bestaande aanbod in een eigen overzicht.
     fouten = 0
-    overloop = start + nieuw[MAX_LOSSE_BERICHTEN:]
-    for sleutel, w in nieuw[:MAX_LOSSE_BERICHTEN]:
-        if tg.stuur(bericht(w), w.url):
-            staat["gemeld"][sleutel] = VANDAAG
+    if len(nieuw) == 1:
+        pakketten = [(nieuw, lambda: tg.stuur(bericht(nieuw[0][1]), nieuw[0][1].url))]
+    else:
+        pakketten = [(nieuw, lambda: stuur_lijst(tg, f"🏠 <b>{len(nieuw)} nieuwe woningen</b>", nieuw))]
+    pakketten.append((start, lambda: stuur_lijst(tg, f"📋 <b>{len(start)} woningen die nu al online staan en passen</b>", start)))
+    for pakket, verstuur in pakketten:
+        if not pakket:
+            continue
+        if verstuur():
+            staat["gemeld"].update({s: VANDAAG for s, _ in pakket})
         else:
             fouten += 1
-            vergeet(w, staat)
-        if not droog:
-            time.sleep(1)
-    if overloop:
-        overloop.sort(key=lambda p: p[1].prijs)
-        kop = f"📋 <b>{len(overloop)} woningen die nu al online staan en passen</b>"
-        if all(tg.stuur(t) for t in lijstbericht(kop, [w for _, w in overloop])):
-            staat["gemeld"].update({s: VANDAAG for s, _ in overloop})
-        else:
-            fouten += 1
-            for _, w in overloop:
+            for _, w in pakket:
                 vergeet(w, staat)
 
     if not fouten:

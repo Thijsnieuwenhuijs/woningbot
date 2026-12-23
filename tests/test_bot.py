@@ -171,8 +171,9 @@ def test_rondes(wereld):
     bot.ronde(CFG, b, False); assert len(w["berichten"]) == 1                                      # niets dubbel
     w["paginas"]["/a"] = (200, kaart(4) + kaart(1) + kaart(2) + kaart(3, 2400))
     bot.ronde(CFG, b, False)
-    assert len(w["berichten"]) == 3                                                                # nieuw + in prijs verlaagd
-    assert w["berichten"][1]["reply_markup"]["inline_keyboard"][0][0]["url"].endswith("/w/straat-4")
+    assert len(w["berichten"]) == 2 and "2 nieuwe woningen" in w["berichten"][1]["text"]           # nieuw + in prijs verlaagd, samen
+    w["paginas"]["/a"] = (200, kaart(5) + kaart(4)); bot.ronde(CFG, b, False)
+    assert w["berichten"][2]["reply_markup"]["inline_keyboard"][0][0]["url"].endswith("/w/straat-5")  # één woning: met knop
     assert w["agents"] == {bot.AGENT}
 
 
@@ -183,8 +184,8 @@ def test_advertentie_zelf_telt_mee(wereld):
     w["paginas"]["/w/straat-2"] = (200, "<h1>Prinsenstraat</h1><p>Woningdelers zijn niet toegestaan</p>")
     w["paginas"]["/w/straat-3"] = (200, "<h1>Prinsenstraat</h1><p>1018 AB. Geschikt voor woningdelers</p>")
     bot.ronde(CFG, b, False)
-    a, b = [m["text"] for m in w["berichten"]]
-    assert "🚫" in a and "✅" in b and "⭐" in b      # opmerking, geen filter
+    t, = [m["text"] for m in w["berichten"]]
+    assert "🚫 delen" in t and "✅ delen" in t      # opmerking, geen filter
 
 
 def test_startoverzicht_zoekt_onbekende_slaapkamers_op(wereld):
@@ -277,7 +278,7 @@ def test_veel_nieuw_wordt_gebundeld(wereld):
     w, b = wereld, [bron(wereld)]
     w["paginas"]["/a"] = (200, kaart(1)); bot.ronde(CFG, b, False); w["berichten"].clear()
     w["paginas"]["/a"] = (200, "".join(kaart(n) for n in range(1, 25))); bot.ronde(CFG, b, False)
-    assert len(w["berichten"]) == bot.MAX_LOSSE_BERICHTEN + 1
+    assert len(w["berichten"]) == 1 and "23 nieuwe woningen" in w["berichten"][0]["text"]
 
 
 def test_javascript_site_wordt_vanzelf_herkend(wereld):
