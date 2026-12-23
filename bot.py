@@ -265,9 +265,12 @@ def zoek_postcode(titel: str, plaats: str, bekend: dict) -> int | None:
                              headers={"User-Agent": AGENT}, timeout=15)
             r.raise_for_status()
             docs = r.json()["response"]["docs"]
-        except (requests.RequestException, ValueError, KeyError):
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  ! adres opzoeken mislukt voor {straat}: {type(e).__name__}")
             return None  # volgende ronde opnieuw proberen
         naam = kern(docs[0].get("straatnaam", "")) if docs else ""
+        if docs and not (naam in kern(straat) or kern(straat) in naam):
+            print(f"  ? {straat} -> {docs[0]}")
         klopt = naam and (naam in kern(straat) or kern(straat) in naam)
         bekend[straat] = int(docs[0]["postcode"][:4]) if klopt and docs[0].get("postcode") else 0
     return bekend[straat] or None
@@ -742,6 +745,8 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
     waarschuw_bij_stilte(staat, bronnen, tg)
     if not droog:
         bewaar_staat(staat)
+    if droog:
+        print("  straten:", ", ".join(f"{k}={v}" for k, v in sorted(staat["straten"].items())))
     print(f"\n{len(nieuw)} nieuw, {len(start)} uit bestaand aanbod, {verkeerde_buurt} overgeslagen vanwege de buurt.")
     return 1 if fouten else 0
 
