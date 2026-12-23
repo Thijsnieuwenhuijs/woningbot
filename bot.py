@@ -211,18 +211,17 @@ def lees_titel(blok, url: str, slug_weg: str | None = None) -> str:
 
 # ------------------------------------------------------------------- filteren
 
+_DELEN_ZIN = (
+    r"woning ?delers?\s+(?:zijn\s+|is\s+)?(?:wel\s+)?(?:toegestaan|welkom)|(?<!niet )geschikt voor\s*:?\s*woning ?del|"
+    r"shar(?:ing|ers)\s+(?:is\s+|are\s+)?(?:allowed|possible|welcome)|(?<!not )suitable for sharing")
 DELEN_JA = re.compile(
-    r"(?<!geen )\bwoning ?delen\b(?!\s*(?:is\s*)?(?:niet|geen|verboden))|"
-    r"woning ?delers?\s+(?:zijn\s+|is\s+)?(?:wel\s+)?(?:toegestaan|welkom)|geschikt voor woning ?delers|"
-    r"shar(?:ing|ers)\s+(?:is\s+|are\s+)?(?:allowed|possible|welcome)|suitable for sharing", re.I)
+    r"(?<!geen )\bwoning ?delen\b(?!\s*(?:is\s*)?(?:niet|geen|verboden))|" + _DELEN_ZIN, re.I)
+# Op de advertentiepagina staat het losse woord "woningdelen" soms in een menu. Dan telt alleen een echte zin.
+DELEN_JA_STRENG = re.compile(_DELEN_ZIN, re.I)
 DELEN_NEE = re.compile(
     r"woning ?del(?:en|ers?)\s*:?\s*(?:zijn\s+|is\s+)?(?:helaas\s+)?(?:niet|nee\b)|(?:geen|niet geschikt voor)\s+woning ?del|"
     r"shar(?:ing|ers)\s*:?\s*(?:is\s+|are\s+)?not\s+(?:allowed|possible)|no\s+(?:sharing|sharers|home sharers|house sharing)|"
     r"not suitable for sharing|(?:maximaal|max\.?)\s*(?:1|één|een)\s*(?:persoon|bewoner)", re.I)
-
-
-# Op de advertentiepagina staat het losse woord "woningdelen" soms in een menu. Dan telt alleen een echte zin.
-DELEN_JA_STRENG = re.compile(DELEN_JA.pattern.split("|", 1)[1] + r"|geschikt voor\s*:?\s*woning ?delen", re.I)
 
 
 def in_plaats(w: Woning, plaatsen: list[str], vaste_plaats: str | None) -> bool:
@@ -241,13 +240,13 @@ def past(w: Woning, f: dict, bron: dict) -> bool:
         return False
     if w.slaapkamers is not None and w.slaapkamers < f["min_slaapkamers"]:
         return False
-    if DELEN_NEE.search(w.tekst):
-        return False
     return not any(re.search(rf"(?<!\w){re.escape(x)}(?!\w)", w.tekst, re.I) for x in f["uitsluiten"])
 
 
 def geef_opmerkingen(w: Woning, f: dict, bron: dict) -> None:
-    if DELEN_JA.search(w.tekst):
+    if DELEN_NEE.search(w.tekst):
+        w.opmerkingen.append("🚫 Volgens de advertentie geen woningdelers")
+    elif DELEN_JA.search(w.tekst):
         w.opmerkingen.append("✅ Woningdelen staat in de advertentie")
     if w.postcode in f.get("voorkeur_postcodes", []):
         w.opmerkingen.append("⭐ Voorkeursbuurt")
@@ -421,10 +420,8 @@ def lees_advertentie(w: Woning, ophaler: Ophaler, f: dict) -> bool:
     if w.slaapkamers is None:
         w.slaapkamers = lees_slaapkamers(tekst)
     w.postcode = w.postcode or lees_postcode(tekst)
-    if DELEN_JA_STRENG.search(tekst):
-        w.tekst += " Woningdelen"
-    if DELEN_NEE.search(tekst):
-        return False
+    if m := DELEN_NEE.search(tekst) or DELEN_JA_STRENG.search(tekst):
+        w.tekst += f" {m.group(0)}"
     return (w.m2 or 999) >= f["min_m2"] and (9 if w.slaapkamers is None else w.slaapkamers) >= f["min_slaapkamers"]
 
 
@@ -513,7 +510,7 @@ def kenmerken(w: Woning) -> str:
     if w.m2:
         delen.append(f"{w.m2} m²")
     if w.slaapkamers is not None:
-        delen.append(f"{w.slaapkamers} slaapkamer" + ("s" if w.slaapkamers != 1 else ""))
+        delen.append(f"{w.slaapkamers} slaapkamer" + ("s" if w.slaapkamers != 1 else "") if w.slaapkamers else "studio")
     return " · ".join(delen)
 
 
@@ -525,7 +522,7 @@ def bericht(w: Woning) -> str:
 def lijstbericht(kop: str, woningen: list[Woning]) -> list[str]:
     berichten, huidig = [], kop
     for w in woningen:
-        delen = " ✅ delen" if any(o.startswith("✅") for o in w.opmerkingen) else ""
+        delen = "".join(f" {o[0]} delen" for o in w.opmerkingen if o[0] in "✅🚫")
         regel = f'\n\n<a href="{html.escape(w.url)}">{html.escape(w.titel)}</a>\n{kenmerken(w)}{delen}'
         if len(huidig) + len(regel) > 3800:
             berichten.append(huidig)
@@ -646,16 +643,14 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
             (nieuw if "gestart" in info else start).append((sleutel, w))
         print(f"{bron['naam']:28} {status:40} {len(woningen):4} gelezen, {treffers:3} passen")
 
-    # Van wat overblijft de advertentie zelf lezen: daar staan vaak de regels over woningdelen.
-    te_lezen = [p for p in nieuw + start if p[1].bronregels["naam"] != "mail"]
+    # Van nieuwe woningen de advertentie zelf lezen: die vult m², slaapkamers en regels aan.
+    te_lezen = [p for p in nieuw if p[1].bronregels["naam"] != "mail"]
     ophaler = Ophaler()
     with ThreadPoolExecutor(6) as pool:
         goed = dict(zip([s for s, _ in te_lezen], pool.map(lambda p: lees_advertentie(p[1], ophaler, f), te_lezen)))
     for s in [s for s, ok in goed.items() if not ok]:
         staat["gemeld"][s] = VANDAAG
-    print(f"{sum(not ok for ok in goed.values())} van {len(goed)} vallen af na het lezen van de advertentie.")
     nieuw = [p for p in nieuw if goed.get(p[0], True)]
-    start = [p for p in start if goed.get(p[0], True)]
     for _, w in nieuw + start:
         geef_opmerkingen(w, f, w.bronregels)
 
@@ -671,7 +666,7 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         if not droog:
             time.sleep(1)
     if overloop:
-        overloop.sort(key=lambda p: (not any(o[0] in "✅⭐" for o in p[1].opmerkingen), p[1].prijs))
+        overloop.sort(key=lambda p: p[1].prijs)
         kop = f"📋 <b>{len(overloop)} woningen die nu al online staan en passen</b>"
         if all(tg.stuur(t) for t in lijstbericht(kop, [w for _, w in overloop])):
             staat["gemeld"].update({s: VANDAAG for s, _ in overloop})
