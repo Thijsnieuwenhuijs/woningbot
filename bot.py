@@ -52,6 +52,7 @@ class Woning:
     slaapkamers: int | None = None
     postcode: int | None = None
     opmerkingen: list[str] = field(default_factory=list)
+    bronregels: dict = field(default_factory=dict)
 
     @property
     def vingerafdruk(self) -> str:
@@ -80,7 +81,7 @@ def lees_prijs(tekst: str) -> int | None:
 
 
 def lees_m2(tekst: str) -> int | None:
-    for m in re.finditer(r"(\d{2,3})(?:[.,]\d+)?\s*(?:m²|m2\b|m\^2|sqm\b)", tekst, re.I):
+    for m in re.finditer(r"(\d{2,3})(?:[.,]\d+)?\s*(?:m²|㎡|m\s?2\b|m\^2|sqm\b)", tekst, re.I):
         if 10 <= int(m.group(1)) <= 500:
             return int(m.group(1))
     return None
@@ -92,8 +93,8 @@ def lees_slaapkamers(tekst: str) -> int | None:
         if m := re.search(patroon, tekst, re.I):
             return int(m.group(1))
     # Alleen het totaal aantal kamers bekend: woonkamer eraf.
-    if m := re.search(r"\b(\d)\s*(?:kamers?|rooms?)\b", tekst, re.I):
-        return max(int(m.group(1)) - 1, 0)
+    if m := re.search(r"\b(\d)\s*(?:kamers?|rooms?)\b|\b(?:kamers|rooms)\s*:\s*(\d)\b", tekst, re.I):
+        return max(int(m.group(1) or m.group(2)) - 1, 0)
     return None
 
 
@@ -185,21 +186,26 @@ def lees_woningen(bron_html: str, pagina: str, bron: dict) -> list[Woning]:
         if prijs is None:
             continue
         woningen.append(Woning(
-            url=url, bron=bron["naam"], titel=lees_titel(blok, url), tekst=tekst, prijs=prijs,
+            url=url, bron=bron["naam"], titel=lees_titel(blok, url, bron.get("slug_weg")), tekst=tekst, prijs=prijs,
             m2=lees_m2(tekst), slaapkamers=lees_slaapkamers(tekst),
             postcode=lees_postcode(tekst) or lees_postcode(unquote(urlsplit(url).path).replace("-", " "))))
     return woningen
 
 
-def lees_titel(blok, url: str) -> str:
+PLAATS = re.compile(r"(?:amsterdam|amstelveen|haarlem|diemen|zaandam|hoofddorp|heemstede|rotterdam|utrecht|den haag)$", re.I)
+
+
+def lees_titel(blok, url: str, slug_weg: str | None = None) -> str:
     kandidaten = [tekst_van(k) for k in blok.find_all(["h1", "h2", "h3", "h4", "h5"])]
     kandidaten += [tekst_van(k) for k in blok.find_all("a")]
     for k in kandidaten:
-        if 4 <= len(k) <= 90 and re.search(r"[a-z]{3}", k, re.I) and "€" not in k \
-                and not is_weg(k) and not re.match(r"(bekijk|lees|meer|view|details|toon|reageer)\b", k, re.I):
+        if 4 <= len(k) <= 70 and re.search(r"[a-z]{3}", k, re.I) and "€" not in k \
+                and not is_weg(k) and not PLAATS.match(k) \
+                and not re.match(r"(bekijk|lees|meer|view|details|toon|reageer|nieuw|beschikbaar)\b", k, re.I):
             return k
-    stukken = [s for s in unquote(urlsplit(url).path).split("/") if s]
-    slug = re.sub(r"\b[0-9a-f]{8,}\b", "", re.sub(r"[-+_]+", " ", stukken[-1] if stukken else ""))
+    stukken = [x for x in re.sub(r"\.html?$", "", unquote(urlsplit(url).path)).split("/") if re.search(r"[a-z]{3}", x, re.I)]
+    slug = re.sub(slug_weg, "", stukken[-1]) if stukken and slug_weg else (stukken[-1] if stukken else "")
+    slug = re.sub(r"\b[0-9a-f]{8,}\b", "", re.sub(r"[-+_]+", " ", slug))
     return slug.strip().title() or url
 
 
@@ -245,7 +251,7 @@ def geef_opmerkingen(w: Woning, f: dict, bron: dict) -> None:
         w.opmerkingen.append("⚠️ Verdacht goedkoop: betaal niets voor een bezichtiging")
     onbekend = [n for n, v in (("m²", w.m2), ("slaapkamers", w.slaapkamers)) if v is None]
     if onbekend:
-        w.opmerkingen.append("❔ Niet vermeld in het overzicht: " + " en ".join(onbekend))
+        w.opmerkingen.append("❔ Niet gevonden: " + " en ".join(onbekend))
 
 
 # -------------------------------------------------------------------- ophalen
@@ -340,11 +346,15 @@ class Ophaler:
         try:
             pagina.route("**/*", lambda r: r.abort() if r.request.resource_type in ("image", "font", "media") else r.continue_())
             antwoord = pagina.goto(url, wait_until="domcontentloaded", timeout=30000)
-            try:
-                pagina.wait_for_function("document.body && /€\\s*\\d/.test(document.body.innerText)", timeout=10000)
-                pagina.wait_for_timeout(1000)
-            except Exception:
-                pass  # geen prijs verschenen: dan vinden we straks 0 woningen
+            # Wachten tot het aantal links en prijzen 2 seconden gelijk blijft (hooguit 15 s).
+            vorige, gelijk = None, 0
+            for _ in range(30):
+                pagina.wait_for_timeout(500)
+                nu = pagina.evaluate("[document.links.length, (document.body?.innerText.match(/€\\s*\\d/g) || []).length]")
+                gelijk = gelijk + 1 if nu == vorige else 0
+                vorige = nu
+                if gelijk >= (4 if nu[1] else 12):
+                    break
             return self._beoordeel(antwoord.status if antwoord else 200, pagina.content())
         finally:
             pagina.close()
@@ -386,6 +396,32 @@ def lees_bron(bron: dict, haal, eerste_keer: bool) -> list[Woning]:
         for w in nieuw:
             gevonden.setdefault(w.url, w)
     return list(gevonden.values())
+
+
+def lees_advertentie(w: Woning, ophaler: Ophaler, f: dict) -> bool:
+    """Leest de advertentie zelf. Geeft False als daar iets in staat waardoor hij toch afvalt."""
+    try:
+        soep = BeautifulSoup(ophaler.gewoon(w.url), "lxml")
+    except (Geweigerd, requests.RequestException, ConnectionError):
+        return True  # niet te lezen: dan telt alleen het overzicht
+    for t in soep(["script", "style", "noscript", "nav", "footer"]):
+        t.decompose()
+    tekst = tekst_van(soep)
+    # Vanaf de titel, en niet te ver: onderaan staan vaak andere woningen.
+    kop = soep.find("h1")
+    begin = max(tekst.find(tekst_van(kop)), 0) if kop else 0
+    tekst = tekst[begin:begin + 7000]
+    if w.m2 is None and (m := re.search(r"(?:woon|gebruiks)?oppervlakte?[^\d]{0,30}(\d{2,3})\b|living (?:area|space)[^\d]{0,20}(\d{2,3})\b", tekst, re.I)):
+        w.m2 = int(m.group(1) or m.group(2))
+    w.m2 = w.m2 or lees_m2(tekst)
+    if w.slaapkamers is None:
+        w.slaapkamers = lees_slaapkamers(tekst)
+    w.postcode = w.postcode or lees_postcode(tekst)
+    if DELEN_JA.search(tekst):
+        w.tekst += " Woningdelen"
+    if DELEN_NEE.search(tekst):
+        return False
+    return (w.m2 or 999) >= f["min_m2"] and (9 if w.slaapkamers is None else w.slaapkamers) >= f["min_slaapkamers"]
 
 
 # ----------------------------------------------------------------------- mail
@@ -602,9 +638,22 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
                 continue
             if w.vingerafdruk:
                 staat["vingerafdrukken"].setdefault(w.vingerafdruk, [w.bron, VANDAAG])
-            geef_opmerkingen(w, f, bron)
+            w.bronregels = bron
             (nieuw if "gestart" in info else start).append((sleutel, w))
         print(f"{bron['naam']:28} {status:40} {len(woningen):4} gelezen, {treffers:3} passen")
+
+    # Van wat overblijft de advertentie zelf lezen: daar staan vaak de regels over woningdelen.
+    te_lezen = [p for p in nieuw + start if p[1].bronregels["naam"] != "mail"]
+    ophaler = Ophaler()
+    with ThreadPoolExecutor(6) as pool:
+        goed = dict(zip([s for s, _ in te_lezen], pool.map(lambda p: lees_advertentie(p[1], ophaler, f), te_lezen)))
+    for s in [s for s, ok in goed.items() if not ok]:
+        staat["gemeld"][s] = VANDAAG
+    print(f"{sum(not ok for ok in goed.values())} van {len(goed)} vallen af na het lezen van de advertentie.")
+    nieuw = [p for p in nieuw if goed.get(p[0], True)]
+    start = [p for p in start if goed.get(p[0], True)]
+    for _, w in nieuw + start:
+        geef_opmerkingen(w, f, w.bronregels)
 
     # Nieuwe bron: het bestaande aanbod komt in één overzicht, niet als losse meldingen.
     fouten = 0
