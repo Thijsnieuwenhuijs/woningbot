@@ -33,4 +33,7 @@ P = sys.argv[1:]
 for l in open("diag.txt"):
     l = l.strip()
     if l: d = l.split(); toon(d[0], "b" in d[1:], "d" in d[1:], "k" in d[1:])
+
+r=BeautifulSoup(o._get('https://www.rotsvast.nl/wonen/').text,'lxml')
+print('@@ ROTS',[a['href'] for a in r.find_all('a',href=True)][38:70])
 o.sluit()
