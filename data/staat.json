@@ -33,7 +33,7 @@
   "Eefje Voogd": {
    "browser_geprobeerd": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "fout: Error"
+   "status": "werkt"
   },
   "Expat Housing": {
    "laatst_ok": "2026-12-23",
@@ -93,7 +93,8 @@
    "status": "werkt"
   },
   "MVA (Amsterdamse makelaars)": {
-   "status": "fout: ConnectionError"
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
   },
   "MVGM (ikwilhuren.nu)": {
    "laatst_ok": "2026-12-23",
