@@ -1,10 +1,10 @@
 name: Wekker
 
-# Start de woningbot als de laatste ronde langer dan 50 minuten geleden is.
-# Vier kansen per uur, omdat GitHub geplande starts soms overslaat.
+# Reserve: start de woningbot op de vaste tijden als dat in dat uur nog niet is gebeurd.
+# Normaal doet de geplande taak in Claude dit al. GitHub slaat geplande starts soms over.
 on:
   schedule:
-    - cron: "7,22,37,52 5-21 * * *"
+    - cron: "12,27,42 7-17 * * *"  # UTC, ruim genomen; de uren hieronder zijn Nederlandse tijd
   workflow_dispatch:
 
 permissions:
@@ -18,12 +18,15 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      TZ: Europe/Amsterdam
+      UREN: "09 11 13 15 17 18"
     steps:
       - run: |
+          uur=$(date +%H)
+          case " $UREN " in *" $uur "*) ;; *) echo "Geen vast tijdstip ($uur uur)."; exit 0 ;; esac
           laatste=$(gh api "repos/$GH_REPO/actions/workflows/woningbot.yml/runs?per_page=1" -q '.workflow_runs[0].created_at // "2000-01-01T00:00:00Z"')
-          minuten=$(( ( $(date +%s) - $(date -d "$laatste" +%s) ) / 60 ))
-          echo "Laatste ronde: $minuten minuten geleden."
-          if [ "$minuten" -ge 50 ]; then
-            gh api -X POST "repos/$GH_REPO/actions/workflows/woningbot.yml/dispatches" -f ref=main -f "inputs[modus]=ronde"
-            echo "Nieuwe ronde gestart."
+          if [ "$(date -d "$laatste" +%s)" -ge "$(date -d "$(date +%Y-%m-%dT%H:00:00)" +%s)" ]; then
+            echo "Dit uur is er al een ronde geweest."; exit 0
           fi
+          gh api -X POST "repos/$GH_REPO/actions/workflows/woningbot.yml/dispatches" -f ref=main -f "inputs[modus]=ronde"
+          echo "Ronde gestart."

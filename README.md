@@ -1,6 +1,6 @@
 # Woningbot
 
-Checkt elk uur huursites in Amsterdam en stuurt passende woningen naar jullie Telegram-groep. Draait gratis op GitHub.
+Checkt om 9, 11, 13, 15, 17 en 18 uur huursites in Amsterdam en stuurt passende woningen naar jullie Telegram-groep. Draait gratis op GitHub.
 
 ## Instellen
 
@@ -37,6 +37,10 @@ De bot leest alleen en verandert niets in de mailbox. Dit onderdeel is nog niet 
   ```
 
 Kies bij *Run workflow* de optie `alles` om het hele huidige aanbod opnieuw te krijgen, ook wat al gemeld is.
+
+## Catalogus
+
+[`data/catalogus.csv`](data/catalogus.csv) bevat elke woning die al in de groep is gezet. Staat een woning erin, dan stuurt de bot hem niet nog een keer, ook niet als een andere site hem plaatst.
 
 ## Goed om te weten
 

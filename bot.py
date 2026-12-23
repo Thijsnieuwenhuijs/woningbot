@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Woningbot: checkt huursites en stuurt passende woningen naar jullie Telegram.
 
-  python bot.py              één ronde (dit doet GitHub elk uur)
+  python bot.py              één ronde (dit gebeurt automatisch op vaste tijden)
   python bot.py --controle   test alle bronnen en maakt een overzicht, stuurt geen woningen
   python bot.py --chat-id    laat de bot in Telegram antwoorden met jullie chat-ID
   python bot.py --chat-test  controleert waar de meldingen heen gaan (groep of privé)
@@ -14,6 +14,7 @@ met een site die hem weigert. Hij omzeilt geen blokkades.
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import email
 import email.policy
@@ -36,7 +37,8 @@ from bs4 import BeautifulSoup
 
 MAP = Path(__file__).resolve().parent
 STAAT = MAP / "data" / "staat.json"
-AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt elk uur)"
+CATALOGUS = "catalogus.csv"  # komt naast staat.json
+AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt een paar keer per dag)"
 TELEGRAM = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
 MAX_LOSSE_BERICHTEN = 12
 VANDAAG = dt.date.today().isoformat()
@@ -63,6 +65,12 @@ class Woning:
         straat = re.split(r"\d|,|\(", self.titel)[0]
         straat = re.sub(r"[^a-z]", "", straat.lower().replace("amsterdam", ""))
         return f"{straat}|{self.prijs}" if len(straat) >= 5 else ""
+
+    @property
+    def adresafdruk(self) -> str:
+        """Straat + huisnummer + prijs: dezelfde woning, ook als dezelfde site hem opnieuw plaatst."""
+        adres = re.sub(r"[^a-z0-9]", "", SOORT.sub("", self.titel).lower().replace("amsterdam", ""))
+        return f"={adres}|{self.prijs}" if re.search(r"[a-z]{5}.*\d", adres) else ""
 
 
 def lees_getal(ruw: str) -> int | None:
@@ -588,20 +596,48 @@ def lijstbericht(kop: str, woningen: list[Woning]) -> list[str]:
 # ---------------------------------------------------------------------- ronde
 
 def laad_staat() -> dict:
-    basis = {"gemeld": {}, "vingerafdrukken": {}, "bronnen": {}, "straten": {}}
+    basis = {"gemeld": {}, "afgevallen": {}, "vingerafdrukken": {}, "bronnen": {}, "straten": {}}
     if STAAT.exists():
         basis |= json.loads(STAAT.read_text("utf-8"))
     return basis
 
 
 def bewaar_staat(s: dict) -> None:
-    grens = (dt.date.today() - dt.timedelta(days=60)).isoformat()
-    s["gemeld"] = {k: v for k, v in s["gemeld"].items() if v >= grens}
+    grens = (dt.date.today() - dt.timedelta(days=365)).isoformat()
+    for lijst in ("gemeld", "afgevallen"):
+        s[lijst] = {k: v for k, v in s[lijst].items() if v >= grens}
     s["vingerafdrukken"] = {k: v for k, v in s["vingerafdrukken"].items() if v[1] >= grens}
     STAAT.parent.mkdir(exist_ok=True)
     tijdelijk = STAAT.with_suffix(".tmp")
     tijdelijk.write_text(json.dumps(s, ensure_ascii=False, indent=1, sort_keys=True), "utf-8")
     tijdelijk.replace(STAAT)
+
+
+KOLOMMEN = ["Eerst gezien", "Laatst gezien", "Woning", "Huur", "m2", "Slaapkamers", "Site", "Link"]
+
+
+def werk_catalogus_bij(woningen: list[tuple[str, Woning]], staat: dict) -> int:
+    """Houdt in data/catalogus.csv bij welke woningen al in de groep zijn gezet. Nieuwste bovenaan."""
+    pad = STAAT.with_name(CATALOGUS)
+    rijen = {}
+    if pad.exists():
+        with pad.open(encoding="utf-8", newline="") as f:
+            rijen = {r["Link"]: r for r in csv.DictReader(f)}
+    for sleutel, w in woningen:
+        if sleutel not in staat["gemeld"]:
+            continue
+        oud = rijen.get(w.url, {})
+        rijen[w.url] = {"Eerst gezien": oud.get("Eerst gezien") or VANDAAG, "Laatst gezien": VANDAAG, "Woning": w.titel, "Huur": w.prijs,
+                        "m2": w.m2 or oud.get("m2", ""), "Slaapkamers": oud.get("Slaapkamers", "") if w.slaapkamers is None else w.slaapkamers,
+                        "Site": w.bron, "Link": w.url}
+    volgorde = sorted(rijen.values(), key=lambda r: r["Woning"])
+    volgorde.sort(key=lambda r: r["Eerst gezien"], reverse=True)
+    pad.parent.mkdir(exist_ok=True)
+    with pad.open("w", encoding="utf-8", newline="") as f:
+        schrijver = csv.DictWriter(f, KOLOMMEN)
+        schrijver.writeheader()
+        schrijver.writerows(volgorde)
+    return len(rijen)
 
 
 def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[dict, list[Woning], str]]:
@@ -663,16 +699,22 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
     return [(b, *uit[b["naam"]]) for b in bronnen]
 
 
+def vergeet(w: Woning, staat: dict) -> None:
+    """Versturen mislukt: volgende ronde opnieuw proberen."""
+    for afdruk in (w.vingerafdruk, w.adresafdruk):
+        staat["vingerafdrukken"].pop(afdruk, None)
+
+
 def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> int:
     f, staat, tg = cfg["filters"], laad_staat(), Telegram(droog)
     if not droog and not (tg.token and tg.chat):
-        # Geen fout: anders mailt GitHub je elk uur zolang de bot niet is ingesteld.
+        # Geen fout: anders mailt GitHub je steeds zolang de bot niet is ingesteld.
         print("::warning::TELEGRAM_TOKEN of TELEGRAM_CHAT_ID ontbreekt nog. Zie README.md.")
         return 0
 
-    al_gemeld, al_gestart = {}, {}
+    al_gemeld, al_gestart, al_afdruk, passend = {}, {}, {}, []
     if droog or alles:  # ook tonen wat al eens gemeld is; daarna weer onthouden
-        al_gemeld = staat["gemeld"]
+        al_gemeld, al_afdruk = staat["gemeld"], staat["vingerafdrukken"]
         al_gestart = {n: i.pop("gestart") for n, i in staat["bronnen"].items() if "gestart" in i}
         staat["gemeld"], staat["vingerafdrukken"] = {}, {}
 
@@ -700,14 +742,25 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> i
                 if droog:
                     print(f"  - buurt: {w.titel} ({w.postcode or 'op naam'})")
                 continue
+            if sleutel in staat["afgevallen"]:
+                staat["afgevallen"][sleutel] = VANDAAG
+                continue
             treffers += 1
+            passend.append((sleutel, w))
             if sleutel in staat["gemeld"]:
                 staat["gemeld"][sleutel] = VANDAAG
+                for afdruk in filter(None, (w.vingerafdruk, w.adresafdruk)):
+                    staat["vingerafdrukken"].setdefault(afdruk, [w.bron, VANDAAG])
                 continue
             eerder = staat["vingerafdrukken"].get(w.vingerafdruk)
             if w.vingerafdruk and eerder and eerder[0] != w.bron:
                 staat["gemeld"][sleutel] = VANDAAG  # al gemeld via een andere site
                 continue
+            if w.adresafdruk and staat["vingerafdrukken"].get(w.adresafdruk, [None])[0] == w.bron:
+                staat["gemeld"][sleutel] = VANDAAG  # dezelfde site heeft hem opnieuw geplaatst
+                continue
+            if w.adresafdruk:
+                staat["vingerafdrukken"][w.adresafdruk] = [w.bron, VANDAAG]
             if w.vingerafdruk:
                 staat["vingerafdrukken"].setdefault(w.vingerafdruk, [w.bron, VANDAAG])
             w.bronregels = bron
@@ -721,7 +774,7 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> i
     with ThreadPoolExecutor(6) as pool:
         goed = dict(zip([s for s, _ in te_lezen], pool.map(lambda p: lees_advertentie(p[1], ophaler, f), te_lezen)))
     for s in [s for s, ok in goed.items() if not ok]:
-        staat["gemeld"][s] = VANDAAG
+        staat["afgevallen"][s] = VANDAAG
     nieuw = [p for p in nieuw if goed.get(p[0], True)]
     start = [p for p in start if goed.get(p[0], True)]
     for _, w in nieuw + start:
@@ -735,7 +788,7 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> i
             staat["gemeld"][sleutel] = VANDAAG
         else:
             fouten += 1
-            staat["vingerafdrukken"].pop(w.vingerafdruk, None)
+            vergeet(w, staat)
         if not droog:
             time.sleep(1)
     if overloop:
@@ -746,18 +799,20 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> i
         else:
             fouten += 1
             for _, w in overloop:
-                staat["vingerafdrukken"].pop(w.vingerafdruk, None)
+                vergeet(w, staat)
 
     if not fouten:
         for bron, woningen, _ in resultaten:
             if woningen:
                 staat["bronnen"][bron["naam"]].setdefault("gestart", VANDAAG)
     staat["gemeld"] = al_gemeld | staat["gemeld"]
+    staat["vingerafdrukken"] = al_afdruk | staat["vingerafdrukken"]
     for naam, datum in al_gestart.items():
         staat["bronnen"][naam].setdefault("gestart", datum)
     waarschuw_bij_stilte(staat, bronnen, tg)
     if not droog:
         bewaar_staat(staat)
+        print(f"\nCatalogus: {werk_catalogus_bij(passend, staat)} woningen.")
     if droog:
         print("  straten:", ", ".join(f"{k}={v}" for k, v in sorted(staat["straten"].items())))
     print(f"\n{len(nieuw)} nieuw, {len(start)} uit bestaand aanbod, {verkeerde_buurt} overgeslagen vanwege de buurt.")

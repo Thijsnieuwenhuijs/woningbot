@@ -224,6 +224,29 @@ def test_alles_stuurt_opnieuw_en_onthoudt(wereld):
     bot.ronde(CFG, b, False); assert not w["berichten"]      # ook de haperende bron blijft onthouden
 
 
+def test_catalogus(wereld):
+    import csv
+    w, b = wereld, [bron(wereld)]
+    lees = lambda: list(csv.DictReader(bot.STAAT.with_name("catalogus.csv").open(encoding="utf-8")))
+    w["paginas"]["/a"] = (200, kaart(1) + kaart(2)); bot.ronde(CFG, b, False)
+    assert [r["Woning"] for r in lees()] == ["Prinsenstraatb 1", "Prinsenstraatc 2"] and lees()[0]["Huur"] == "2000"
+    # verdwenen en opnieuw geplaatst onder een andere link: geen nieuw bericht
+    w["berichten"].clear(); w["paginas"]["/a"] = (200, kaart(2)); bot.ronde(CFG, b, False)
+    w["paginas"]["/a"] = (200, kaart(2) + kaart(1).replace("/w/straat-1", "/w/opnieuw-99")); bot.ronde(CFG, b, False)
+    assert not w["berichten"]
+    # andere woning in dezelfde straat voor dezelfde prijs: wel een bericht
+    w["paginas"]["/a"] = (200, kaart(2) + kaart(1).replace("/w/straat-1", "/w/x-5").replace("Prinsenstraatb 1", "Prinsenstraatb 5")); bot.ronde(CFG, b, False)
+    assert len(w["berichten"]) == 1 and len(lees()) == 4
+
+
+def test_afgevallen_blijft_weg_en_niet_in_catalogus(wereld):
+    w, b = wereld, [bron(wereld)]; k = '<li><a href="/w/s-8"><h3>Lange Straatnaam 8</h3></a> Amsterdam € 2000 80 m²</li>'
+    w["paginas"]["/a"] = (200, kaart(1)); bot.ronde(CFG, b, False); w["berichten"].clear()
+    w["paginas"] |= {"/a": (200, kaart(1) + k), "/w/s-8": (200, "<h1>x</h1> 1 slaapkamer")}
+    bot.ronde(CFG, b, False); bot.ronde(CFG, b, False)
+    assert not w["berichten"] and "Lange" not in bot.STAAT.with_name("catalogus.csv").read_text()
+
+
 def test_telegram_storing_verliest_niets(wereld):
     w, b = wereld, [bron(wereld)]
     w["paginas"]["/a"] = (200, kaart(1)); bot.ronde(CFG, b, False)
