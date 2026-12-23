@@ -349,6 +349,7 @@
   "https://www.vesteda.com/nl/huurwoningen-amsterdam/westerdoksdijk/westerdok-266-amsterdam-38135": "2026-12-23",
   "https://www.vesteda.com/nl/huurwoningen-amsterdam/westerdoksdijk/westerdok-78-amsterdam-38059": "2026-12-23",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/20371/woning-tt-vasumweg-32-d6": "2026-12-23",
+  "https://www.wonenbijbouwinvest.nl/huuraanbod/25074/woning-imogirituin-33": "2026-12-23",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/261/overhoeks-de-halve-maen": "2026-12-23",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/276/statendam": "2026-12-23"
  },
@@ -735,6 +736,10 @@
   ],
   "ijdoornlaan|2350": [
    "Grand Relocation",
+   "2026-12-23"
+  ],
+  "imogirituin|2091": [
+   "Bouwinvest",
    "2026-12-23"
   ],
   "insulindeweg|2500": [
