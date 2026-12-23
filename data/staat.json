@@ -162,7 +162,7 @@
   },
   "vb&t": {
    "laatst_ok": "2026-12-23",
-   "status": "werkt"
+   "status": "fout: ReadTimeout (timed out)"
   }
  },
  "gemeld": {},
