@@ -40,7 +40,8 @@ naam = "vb&t"
 url = "https://vbtverhuurmakelaars.nl/woningen"
 link = '/woning/[^/]+$'
 volgende = 'https://vbtverhuurmakelaars.nl/woningen/{n}'
-max_pagina = 30
+max_pagina = 20
+pauze = 3
 
 [[bron]]
 naam = "123Wonen"
