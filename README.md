@@ -1,6 +1,6 @@
 # Woningbot
 
-Checkt elke 10 minuten huursites in Amsterdam en stuurt passende woningen naar jullie Telegram-groep. Draait gratis op GitHub.
+Checkt elk uur huursites in Amsterdam en stuurt passende woningen naar jullie Telegram-groep. Draait gratis op GitHub.
 
 ## Instellen
 
@@ -26,6 +26,15 @@ Pararius, Huurwoningen.nl en Hausing weigeren automatisch bezoek. Funda en Kamer
 3. Sla het adres en het app-wachtwoord op als secrets `MAIL_GEBRUIKER` en `MAIL_WACHTWOORD`.
 
 De bot leest alleen en verandert niets in de mailbox. Dit onderdeel is nog niet met echte alertmails getest.
+
+## Zelf een ronde starten
+
+- **Telefoon of browser:** [Actions > Woningbot](https://github.com/Thijsnieuwenhuijs/woningbot/actions/workflows/woningbot.yml) > *Run workflow*.
+- **Terminal op de Mac:** eenmalig `brew install gh` en `gh auth login`, daarna:
+
+  ```
+  gh workflow run woningbot.yml -R Thijsnieuwenhuijs/woningbot
+  ```
 
 ## Goed om te weten
 

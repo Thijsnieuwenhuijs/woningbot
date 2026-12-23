@@ -243,12 +243,12 @@ def test_chat_id_en_controle(wereld, tmp_path, monkeypatch):
 
 
 def test_paginering(wereld, monkeypatch):
-    b = {"url": "p1", "volgende": "p{n}", "max_pagina": 12}
-    assert len(bot.paginas(b, True)) == 12
+    b = {"url": "p1", "volgende": "p{n}", "max_pagina": 25}
+    assert len(bot.paginas(b, True)) == 25
     gezien = set()
     for i in range(3):
-        monkeypatch.setattr(bot.time, "time", lambda i=i: i * 600); gezien |= set(bot.paginas(b, False))
-    assert gezien == {f"p{n}" for n in range(1, 13)}
+        monkeypatch.setattr(bot.time, "time", lambda i=i: i * 3600); gezien |= set(bot.paginas(b, False))
+    assert gezien == {f"p{n}" for n in range(1, 26)}
 
 
 def test_bronnen_en_config_kloppen():

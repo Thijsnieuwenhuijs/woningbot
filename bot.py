@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Woningbot: checkt huursites en stuurt passende woningen naar jullie Telegram.
 
-  python bot.py              één ronde (dit doet GitHub elke 10 minuten)
+  python bot.py              één ronde (dit doet GitHub elk uur)
   python bot.py --controle   test alle bronnen en maakt een overzicht, stuurt geen woningen
   python bot.py --chat-id    laat de bot in Telegram antwoorden met jullie chat-ID
   python bot.py --droog      één ronde, maar print de woningen in plaats van ze te sturen
@@ -33,7 +33,7 @@ from bs4 import BeautifulSoup
 
 MAP = Path(__file__).resolve().parent
 STAAT = MAP / "data" / "staat.json"
-AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt elke 10 min)"
+AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt elk uur)"
 TELEGRAM = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
 MAX_LOSSE_BERICHTEN = 12
 VANDAAG = dt.date.today().isoformat()
@@ -379,12 +379,12 @@ def paginas(bron: dict, eerste_keer: bool) -> list[str]:
     lijst = [bron["url"], *bron.get("ook", [])]
     if "volgende" in bron:
         rest = [bron["volgende"].format(n=n) for n in range(2, bron["max_pagina"] + 1)]
-        per_ronde = 4
+        per_ronde = 8
         if eerste_keer or len(rest) <= per_ronde:
             lijst += rest
         else:
             groepen = -(-len(rest) // per_ronde)
-            begin = (int(time.time()) // 600 % groepen) * per_ronde
+            begin = (int(time.time()) // 3600 % groepen) * per_ronde
             lijst += rest[begin:begin + per_ronde]
     return lijst
 
@@ -618,7 +618,7 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
 def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
     f, staat, tg = cfg["filters"], laad_staat(), Telegram(droog)
     if not droog and not (tg.token and tg.chat):
-        # Geen fout: anders mailt GitHub je elke 10 minuten zolang de bot niet is ingesteld.
+        # Geen fout: anders mailt GitHub je elk uur zolang de bot niet is ingesteld.
         print("::warning::TELEGRAM_TOKEN of TELEGRAM_CHAT_ID ontbreekt nog. Zie README.md.")
         return 0
 
