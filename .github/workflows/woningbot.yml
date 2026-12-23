@@ -1,0 +1,56 @@
+name: Woningbot
+
+on:
+  schedule:
+    # Elke 10 minuten, ongeveer 07:00-23:00 Nederlandse tijd (tijden hier zijn UTC).
+    - cron: "3-59/10 5-21 * * *"
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "Wat wil je doen?"
+        type: choice
+        default: ronde
+        options: [ronde, controle, chat-id]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: woningbot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+
+      - name: Woningen checken
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MAIL_GEBRUIKER: ${{ secrets.MAIL_GEBRUIKER }}
+          MAIL_WACHTWOORD: ${{ secrets.MAIL_WACHTWOORD }}
+          MODUS: ${{ inputs.modus || 'ronde' }}
+        run: |
+          case "$MODUS" in
+            controle) python bot.py --controle ;;
+            chat-id)  python bot.py --chat-id ;;
+            *)        python bot.py ;;
+          esac
+
+      - name: Onthouden wat al gemeld is
+        if: always()
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "woningbot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Staat bijgewerkt"
+          git pull -q --rebase && git push -q

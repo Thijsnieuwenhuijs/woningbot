@@ -1,0 +1,151 @@
+# Alle sites die de bot checkt.
+#
+#   naam        vrij te kiezen
+#   url         de pagina met het huuraanbod
+#   link        (optioneel) patroon waaraan een advertentielink te herkennen is
+#   plaats      (optioneel) alleen invullen als ALLES op die pagina in die plaats ligt
+#   volgende    (optioneel) vervolgpagina's, met {n} als paginanummer, plus max_pagina
+#   browser     (optioneel) true als de site zijn aanbod met JavaScript laadt
+#   particulier (optioneel) true: iedereen kan er adverteren, dus let op oplichting
+#   aan         (optioneel) false zet een bron uit
+#
+# Een site toevoegen: kopieer een blok, vul naam en url in en start de workflow
+# met "controle". Meestal is alleen de url genoeg.
+
+# ---- Aanbod op de site bekeken op 23 december 2026 ----
+
+[[bron]]
+naam = "MVA (Amsterdamse makelaars)"
+url = "https://mva.nl/huurwoningen/"
+link = '/huurwoningen/[^/?]+/?$'
+
+[[bron]]
+naam = "Vesteda"
+url = "https://www.vesteda.com/nl/woning-zoeken?placeType=1&sortType=1&radius=5&s=Amsterdam&latitude=52.36757278442383&longitude=4.904139041900635"
+link = '/huurwoningen-[^/]+/[^/]+/[^/]+-\d+$'
+browser = true
+
+[[bron]]
+naam = "MVGM (ikwilhuren.nu)"
+url = "https://ikwilhuren.nu/aanbod/"
+link = '/object/'
+volgende = "https://ikwilhuren.nu/aanbod/?page={n}"
+max_pagina = 90
+
+[[bron]]
+naam = "vb&t"
+url = "https://vbtverhuurmakelaars.nl/woningen"
+link = '/woning/[^/]+$'
+volgende = "https://vbtverhuurmakelaars.nl/woningen/{n}"
+max_pagina = 30
+
+[[bron]]
+naam = "123Wonen"
+url = "https://www.123wonen.nl/huurwoningen/in/amsterdam"
+link = '/huur/[^/]+/[^/]+/.+-\d+-\d+$'
+
+[[bron]]
+naam = "LIV Residential"
+url = "https://livresidential.nl/huurwoningen/amsterdam"
+link = '/huurwoningen/[^/]+/[^/]+/[^/]+$'
+
+[[bron]]
+naam = "HouseHunting"
+url = "https://househunting.nl/woningaanbod/"
+link = '/woningaanbod/[0-9a-f]{8}-[0-9a-f-]+-'
+
+[[bron]]
+naam = "Amsterdam Housing"
+url = "https://www.amsterdamhousing.com/en/rental-listings"
+link = '/en/[^/]+/[^/]+/[0-9a-f]{24}$'
+
+[[bron]]
+naam = "Expat Housing"
+url = "https://expathousing.com/availableproperties/"
+link = '/available-properties/[^/]+/?$'
+
+[[bron]]
+naam = "Eefje Voogd"
+url = "https://www.eefjevoogd.nl/en/houses/?s=&aanbod%5B%5D=huur"
+
+[[bron]]
+naam = "JLG Real Estate"
+url = "https://jlgrealestate.com/"
+
+[[bron]]
+naam = "Rappange"
+url = "https://www.rappange.com/huurwoningen"
+
+[[bron]]
+naam = "Interhouse"
+url = "https://interhouse.nl/aanbod/?offer=huur"
+browser = true
+
+[[bron]]
+naam = "Huurportaal"
+url = "https://www.huurportaal.nl/huurwoningen/amsterdam"
+link = '/listings/[^/]+$'
+particulier = true
+
+# ---- Kandidaten: nog niet bekeken, of weigerden een eerste verzoek ----
+# De eerste "controle" laat zien welke werken. Weigert een site, dan houdt de bot zich daaraan.
+
+[[bron]]
+naam = "Rotsvast"
+url = "https://www.rotsvast.nl/en/property-listings/"
+
+[[bron]]
+naam = "NederWoon"
+url = "https://www.nederwoon.nl/search/amsterdam"
+
+[[bron]]
+naam = "REBO"
+url = "https://www.rebogroep.nl/nl/aanbod"
+browser = true
+
+[[bron]]
+naam = "Holland2Stay"
+url = "https://holland2stay.com/residences"
+browser = true
+
+[[bron]]
+naam = "ROOFZ"
+url = "https://roofz.eu/huur/woningen"
+browser = true
+
+[[bron]]
+naam = "Wooove"
+url = "https://hurenbijwooove.nl/"
+browser = true
+
+[[bron]]
+naam = "WoonZeker"
+url = "https://woonzeker.com/aanbod"
+browser = true
+
+[[bron]]
+naam = "De Alliantie"
+url = "https://ik-zoek.de-alliantie.nl/huren"
+browser = true
+
+[[bron]]
+naam = "VBO"
+url = "https://vbo.nl/huurwoningen"
+
+[[bron]]
+naam = "MaxxHuren"
+url = "https://maxxhuren.nl/"
+
+[[bron]]
+naam = "Perfect Housing"
+url = "https://www.perfecthousing.com/"
+
+[[bron]]
+naam = "Koops Makelaardij"
+url = "https://www.koopsmakelaardij.nl/"
+
+[[bron]]
+naam = "HousingAnywhere"
+url = "https://housinganywhere.com/s/Amsterdam--Netherlands"
+browser = true
+particulier = true
