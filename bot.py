@@ -4,6 +4,7 @@
   python bot.py              één ronde (dit doet GitHub elk uur)
   python bot.py --controle   test alle bronnen en maakt een overzicht, stuurt geen woningen
   python bot.py --chat-id    laat de bot in Telegram antwoorden met jullie chat-ID
+  python bot.py --chat-test  controleert waar de meldingen heen gaan (groep of privé)
   python bot.py --alles      stuurt alles wat nu past in één overzicht, ook wat al gemeld is
   python bot.py --droog      één ronde, maar print de woningen in plaats van ze te sturen
 
@@ -536,6 +537,12 @@ class Telegram:
         return bool(self.roep("sendMessage", chat_id=self.chat, text=tekst, parse_mode="HTML",
                               link_preview_options={"is_disabled": not url}, **extra).get("ok"))
 
+    def test_chat(self) -> int:
+        """Print alleen het soort chat: de logs van een openbare repo zijn voor iedereen te lezen."""
+        soort = self.roep("getChat", chat_id=self.chat).get("result", {}).get("type")
+        print(f"Soort chat: {soort or 'niet gevonden'}")
+        return 0 if soort in ("group", "supergroup") else 1
+
     def meld_chat_ids(self) -> int:
         chats = {}
         for u in self.roep("getUpdates").get("result", []):
@@ -802,11 +809,13 @@ def controle(cfg: dict, bronnen: list[dict]) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     keuze = ap.add_mutually_exclusive_group()
-    for vlag in ("--controle", "--chat-id", "--droog", "--alles"):
+    for vlag in ("--controle", "--chat-id", "--droog", "--alles", "--chat-test"):
         keuze.add_argument(vlag, action="store_true")
     a = ap.parse_args()
     cfg = tomllib.loads((MAP / "config.toml").read_text("utf-8"))
     bronnen = [b for b in tomllib.loads((MAP / "bronnen.toml").read_text("utf-8"))["bron"] if b.get("aan", True)]
+    if a.chat_test:
+        return Telegram(False).test_chat()
     if a.chat_id:
         n = Telegram(False).meld_chat_ids()
         print(f"Chat-ID gestuurd naar {n} chat(s)." if n else

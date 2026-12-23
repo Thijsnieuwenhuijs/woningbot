@@ -10,7 +10,7 @@ on:
         description: "Wat wil je doen?"
         type: choice
         default: ronde
-        options: [ronde, alles, controle, proef, chat-id]
+        options: [ronde, alles, controle, proef, chat-id, chat-test]
 
 permissions:
   contents: write
@@ -44,6 +44,7 @@ jobs:
             proef)    python bot.py --droog ;;
             alles)    python bot.py --alles ;;
             chat-id)  python bot.py --chat-id ;;
+            chat-test) python bot.py --chat-test ;;
             *)        python bot.py ;;
           esac
 
