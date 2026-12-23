@@ -150,6 +150,8 @@ def wereld(tmp_path, monkeypatch):
     w["url"] = f"http://127.0.0.1:{s.server_port}"
     monkeypatch.setattr(bot, "PDOK", w["url"] + "/pdok"); monkeypatch.setattr(bot, "TELEGRAM", w["url"]); monkeypatch.setattr(bot, "STAAT", tmp_path / "d" / "staat.json")
     monkeypatch.setattr(bot.time, "sleep", lambda s: None)
+    w["uur"], w["dag"] = 12, 24
+    monkeypatch.setattr(bot, "nu_nl", lambda: bot.dt.datetime(2026, 12, w["dag"], w["uur"], 2))
     for k, v in {"TELEGRAM_TOKEN": "GEHEIM", "TELEGRAM_CHAT_ID": "-5", "no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}.items(): monkeypatch.setenv(k, v)
     monkeypatch.delenv("MAIL_GEBRUIKER", raising=False)
     yield w
@@ -223,6 +225,19 @@ def test_alles_stuurt_opnieuw_en_onthoudt(wereld):
     assert len(w["berichten"]) == 1 and "2 woningen die nu al" in w["berichten"][0]["text"]
     w["paginas"]["/b"] = (200, kaart(7)); w["berichten"].clear()
     bot.ronde(CFG, b, False); assert not w["berichten"]      # ook de haperende bron blijft onthouden
+
+
+def test_dagoverzicht(wereld):
+    w, b = wereld, [bron(wereld)]
+    w["paginas"]["/a"] = (200, kaart(1)); bot.ronde(CFG, b, False); w["berichten"].clear()
+    w["uur"] = 18; bot.ronde(CFG, b, False); assert not w["berichten"]
+    w["uur"] = 19; bot.ronde(CFG, b, False); bot.ronde(CFG, b, False)
+    m, = w["berichten"]                                                    # één keer, ook na een extra ronde
+    assert "geen nieuwe woningen" in m["text"] and "3 keer gekeken, 1 van de 1 sites" in m["text"] and m["disable_notification"]
+    w["berichten"].clear(); w["dag"], w["uur"] = 25, 9
+    w["paginas"]["/a"] = (200, kaart(1) + kaart(2)); bot.ronde(CFG, b, False)
+    w["uur"] = 19; bot.ronde(CFG, b, False)
+    assert len(w["berichten"]) == 2 and "Vandaag 1 nieuwe woning gevonden" in w["berichten"][1]["text"]
 
 
 def test_catalogus(wereld):

@@ -1,6 +1,6 @@
 # Woningbot
 
-Checkt elk uur van 9 tot en met 19 uur huursites in Amsterdam en stuurt nieuwe passende woningen naar jullie Telegram-groep. Is er niets nieuws, dan komt er geen bericht. Draait gratis op GitHub.
+Checkt elk uur van 9 tot en met 19 uur huursites in Amsterdam en stuurt nieuwe passende woningen naar jullie Telegram-groep. Is er niets nieuws, dan komt er geen bericht. Na de laatste ronde volgt één dagoverzicht. Draait gratis op GitHub.
 
 ## Instellen
 

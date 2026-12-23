@@ -31,12 +31,14 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 
 MAP = Path(__file__).resolve().parent
 STAAT = MAP / "data" / "staat.json"
+LAATSTE_UUR = 19  # vanaf dit uur (Nederlandse tijd) volgt het dagoverzicht
 CATALOGUS = "catalogus.csv"  # komt naast staat.json
 AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt een paar keer per dag)"
 TELEGRAM = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
@@ -537,13 +539,13 @@ class Telegram:
             return antwoord
         return {"ok": False}
 
-    def stuur(self, tekst: str, url: str | None = None) -> bool:
+    def stuur(self, tekst: str, url: str | None = None, stil: bool = False) -> bool:
         if self.droog:
             print("\n" + re.sub(r"<[^>]+>", "", tekst) + (f"\n{url}" if url else ""))
             return True
         extra = {"reply_markup": {"inline_keyboard": [[{"text": "Bekijk en reageer", "url": url}]]}} if url else {}
         return bool(self.roep("sendMessage", chat_id=self.chat, text=tekst, parse_mode="HTML",
-                              link_preview_options={"is_disabled": not url}, **extra).get("ok"))
+                              link_preview_options={"is_disabled": not url}, disable_notification=stil, **extra).get("ok"))
 
     def test_chat(self) -> int:
         """Print alleen het soort chat: de logs van een openbare repo zijn voor iedereen te lezen."""
@@ -703,6 +705,28 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
     return [(b, *uit[b["naam"]]) for b in bronnen]
 
 
+def nu_nl() -> dt.datetime:
+    return dt.datetime.now(ZoneInfo("Europe/Amsterdam"))
+
+
+def sluit_dag_af(staat: dict, tg: Telegram, aantal_nieuw: int, werkend: int, totaal: int) -> None:
+    """Eén keer per dag, na de laatste ronde: laat zien dat de bot nog aanstaat."""
+    nu = nu_nl()
+    dag = staat.get("dag", {})
+    if dag.get("datum") != nu.date().isoformat():
+        dag = {"datum": nu.date().isoformat(), "nieuw": 0, "rondes": 0, "afgesloten": False}
+    dag["nieuw"] += aantal_nieuw
+    dag["rondes"] += 1
+    staat["dag"] = dag
+    if nu.hour < LAATSTE_UUR or dag["afgesloten"]:
+        return
+    n = dag["nieuw"]
+    kop = "Vandaag geen nieuwe woningen gevonden." if n == 0 else f"Vandaag {n} nieuwe woning{'en' if n != 1 else ''} gevonden."
+    dag["afgesloten"] = tg.stuur(
+        f"🌙 <b>{kop}</b>\nDe bot staat aan: {dag['rondes']} keer gekeken, {werkend} van de {totaal} sites werkten in de laatste ronde. "
+        "Morgen om 9 uur kijk ik weer.", stil=True)
+
+
 def vergeet(w: Woning, staat: dict) -> None:
     """Versturen mislukt: volgende ronde opnieuw proberen."""
     for afdruk in (w.vingerafdruk, w.adresafdruk):
@@ -812,6 +836,8 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> i
         staat["bronnen"][naam].setdefault("gestart", datum)
     waarschuw_bij_stilte(staat, bronnen, tg)
     if not droog:
+        sluit_dag_af(staat, tg, sum(s in staat["gemeld"] for s, _ in nieuw),
+                     sum(bool(ws) for b, ws, _ in resultaten if b["naam"] != "mail"), len(bronnen))
         bewaar_staat(staat)
         print(f"\nCatalogus: {werk_catalogus_bij(passend, staat)} woningen.")
     if droog:
