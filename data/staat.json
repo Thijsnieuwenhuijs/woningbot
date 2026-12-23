@@ -10,16 +10,41 @@
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
+  "Bouwinvest": {
+   "browser_geprobeerd": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
   "De Alliantie": {
    "browser_geprobeerd": "2026-12-23",
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
-  "Eefje Voogd": {
+  "De Alliantie middenhuur": {
+   "browser_geprobeerd": "2026-12-23",
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
+  "De Alliantie vrije sector": {
+   "browser_geprobeerd": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
+  "Eefje Voogd": {
+   "browser_geprobeerd": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "fout: Error"
+  },
   "Expat Housing": {
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
+  "FRIS": {
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
+  "Grand Relocation": {
+   "browser_geprobeerd": "2026-12-23",
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
@@ -28,7 +53,16 @@
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
+  "Holland2Stay (Codomo)": {
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
   "HouseHunting": {
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
+  "Housing Experts": {
+   "browser_geprobeerd": "2026-12-23",
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
@@ -72,6 +106,10 @@
   "NederWoon": {
    "status": "fout: site geeft 404"
   },
+  "Parker & Williams": {
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
   "Perfect Housing": {
    "status": "fout: ConnectionError"
   },
@@ -85,6 +123,10 @@
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
+  "Ramón Mossel": {
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
   "Rappange": {
    "laatst_ok": "2026-12-23",
    "status": "werkt"
@@ -95,8 +137,16 @@
   "VBO": {
    "status": "fout: SSLError"
   },
+  "Verhuurtbeter": {
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
   "Vesteda": {
    "browser_geprobeerd": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
+  "ViaDaan": {
    "laatst_ok": "2026-12-23",
    "status": "werkt"
   },
