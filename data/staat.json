@@ -1,5 +1,11 @@
 {
  "bronnen": {
+  "'t Huys Makelaardij": {
+   "browser_geprobeerd": "2026-12-23",
+   "gestart": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
   "123Wonen": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
@@ -53,6 +59,11 @@
   },
   "Grand Relocation": {
    "browser_geprobeerd": "2026-12-23",
+   "gestart": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
+  "Het Stadshuis": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
    "status": "werkt"
@@ -155,7 +166,15 @@
    "status": "werkt"
   },
   "Rotsvast": {
-   "status": "fout: site geeft 404"
+   "gestart": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
+  },
+  "The Brokers Club": {
+   "browser_geprobeerd": "2026-12-23",
+   "gestart": "2026-12-23",
+   "laatst_ok": "2026-12-23",
+   "status": "werkt"
   },
   "VBO": {
    "status": "fout: SSLError"
@@ -207,6 +226,7 @@
   "https://codomo.eu/homes/nl/en/amsterdam/wfc-lofts/kon-wilhelminaplein-29-k8": "2026-12-23",
   "https://expathousing.com/available-properties/tolstraat-1073-sb-amsterdam-2926/": "2026-12-23",
   "https://fris.nl/volledige-woningaanbod/albert-molhof-21-amsterdam/": "2026-12-23",
+  "https://hetstadshuis.nl/jan-van-riebeekstraat-8-2/": "2026-12-23",
   "https://househunting.nl/woningaanbod/7bf24867-2d03-48d0-9c6e-d8bfc970c2f2-leusdenhof-amsterdam/": "2026-12-23",
   "https://househunting.nl/woningaanbod/b9bfe60f-e74d-4b0a-9348-0d499f57440a-rosy-wertheimstraat-amsterdam/": "2026-12-23",
   "https://ik-zoek.de-alliantie.nl/huren/amsterdam/scheldestraat-78-2": "2026-12-23",
@@ -353,6 +373,9 @@
   "https://www.housingexperts.nl/woning/amsterdam-elstarstraat-H101381413": "2026-12-23",
   "https://www.ramonmossel.nl/woning/eerste-atjehstraat-172-2-amsterdam/": "2026-12-23",
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2026-12-23",
+  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-23",
+  "https://www.rotsvast.nl/huren/gerard-doustraat-amsterdam-h102601318/": "2026-12-23",
+  "https://www.thuysmakelaardij.nl/nl/woningaanbod/woning/amsterdam/wilhelminastraat-42-1/6b068d30b5a086f16403be9d": "2026-12-23",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1052/013426/": "2026-12-23",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1064/013432/": "2026-12-23",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1070/013435/": "2026-12-23",
@@ -383,6 +406,7 @@
  },
  "straten": {
   "Aalsmeerweg": 1059,
+  "Burmandwarsstraat Amsterdam H102601323": 1091,
   "Ceramiquelaan": 1031,
   "Churchill-laan": 1078,
   "Cornelis Van Rijplantsoen": 1063,
@@ -390,12 +414,14 @@
   "Eerste Atjehstraat": 1094,
   "Elzenhagensingel": 1022,
   "Gaasterlandstraat": 1079,
+  "Gerard Doustraat Amsterdam H102601318": 1072,
   "Grasweg": 1031,
   "Hammarbystraat": 1031,
   "Hart Nibbrigstraat": 1061,
   "Hiraistraat": 1101,
   "J.p. Kloosstraat": 1022,
   "James Wattstraat": 1097,
+  "Jan van Riebeekstraat": 1057,
   "Jan van Zutphenstraat": 1069,
   "Joan Muyskenweg": 1096,
   "Kon. Wilhelminaplein": 0,
@@ -423,6 +449,7 @@
   "Westerdok": 1013,
   "Westerdoksdijk": 1013,
   "Wibautstraat": 1091,
+  "Wilhelminastraat": 1054,
   "Zeeburgerdijk": 1093,
   "Zuiderzeepark": 1024
  },
@@ -595,6 +622,10 @@
    "Grand Relocation",
    "2026-12-23"
   ],
+  "burmandwarsstraath|2350": [
+   "Rotsvast",
+   "2026-12-23"
+  ],
   "carnapstraat|2295": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -653,6 +684,10 @@
   ],
   "gaasterlandstraat|2438": [
    "vb&t",
+   "2026-12-23"
+  ],
+  "gerarddoustraath|2200": [
+   "Rotsvast",
    "2026-12-23"
   ],
   "haarlemmermeerstraat|2500": [
@@ -721,6 +756,10 @@
   ],
   "janevertsenstraat|2150": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-23"
+  ],
+  "janvanriebeekstraat|2500": [
+   "Het Stadshuis",
    "2026-12-23"
   ],
   "janvanzutphenstraat|1693": [
@@ -893,6 +932,10 @@
   ],
   "wibautstraat|2400": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-23"
+  ],
+  "wilhelminastraat|2500": [
+   "'t Huys Makelaardij",
    "2026-12-23"
   ],
   "zeeburgerdijk|2450": [
