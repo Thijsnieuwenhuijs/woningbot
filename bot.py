@@ -221,6 +221,10 @@ DELEN_NEE = re.compile(
     r"not suitable for sharing|(?:maximaal|max\.?)\s*(?:1|één|een)\s*(?:persoon|bewoner)", re.I)
 
 
+# Op de advertentiepagina staat het losse woord "woningdelen" soms in een menu. Dan telt alleen een echte zin.
+DELEN_JA_STRENG = re.compile(DELEN_JA.pattern.split("|", 1)[1] + r"|geschikt voor\s*:?\s*woning ?delen", re.I)
+
+
 def in_plaats(w: Woning, plaatsen: list[str], vaste_plaats: str | None) -> bool:
     if vaste_plaats:
         return True
@@ -367,7 +371,7 @@ class Ophaler:
 
 def paginas(bron: dict, eerste_keer: bool) -> list[str]:
     """Pagina 1 elke ronde; de rest van een lange lijst bij toerbeurt."""
-    lijst = [bron["url"]]
+    lijst = [bron["url"], *bron.get("ook", [])]
     if "volgende" in bron:
         rest = [bron["volgende"].format(n=n) for n in range(2, bron["max_pagina"] + 1)]
         per_ronde = 4
@@ -391,7 +395,7 @@ def lees_bron(bron: dict, haal, eerste_keer: bool) -> list[Woning]:
             if i == 0:
                 raise
             break
-        if not nieuw and eerste_keer and i:
+        if not nieuw and eerste_keer and i > len(bron.get("ook", [])):
             break  # voorbij de laatste pagina
         for w in nieuw:
             gevonden.setdefault(w.url, w)
@@ -417,7 +421,7 @@ def lees_advertentie(w: Woning, ophaler: Ophaler, f: dict) -> bool:
     if w.slaapkamers is None:
         w.slaapkamers = lees_slaapkamers(tekst)
     w.postcode = w.postcode or lees_postcode(tekst)
-    if DELEN_JA.search(tekst):
+    if DELEN_JA_STRENG.search(tekst):
         w.tekst += " Woningdelen"
     if DELEN_NEE.search(tekst):
         return False

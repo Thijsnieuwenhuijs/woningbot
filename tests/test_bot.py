@@ -40,6 +40,12 @@ def test_delen(t, ja, nee):
     assert bool(bot.DELEN_JA.search(t)) is ja and bool(bot.DELEN_NEE.search(t)) is nee
 
 
+def test_delen_in_menu_telt_niet():
+    s = bot.DELEN_JA_STRENG
+    assert not s.search("Huren op maat Woningdelen Senioren") and s.search("Geschikt voor Woningdelen")
+    assert s.search("woningdelers toegestaan")
+
+
 def test_robots():
     r = bot.Robots("User-agent: *\nDisallow: /*?page=\nAllow: /aanbod\nDisallow: /prive/\nDisallow: /x$\n\nUser-agent: GPTBot\nDisallow: /")
     assert r.mag("https://a.nl/aanbod") and r.mag("https://a.nl/xy") and r.mag("https://a.nl/")

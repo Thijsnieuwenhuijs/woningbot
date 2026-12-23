@@ -4,6 +4,7 @@
 #   url         de pagina met het huuraanbod
 #   link        (optioneel) patroon waaraan een advertentielink te herkennen is
 #   plaats      (optioneel) alleen invullen als ALLES op die pagina in die plaats ligt
+#   ook         (optioneel) extra pagina's die elke ronde meegaan
 #   volgende    (optioneel) vervolgpagina's, met {n} als paginanummer, plus max_pagina
 #   browser     (optioneel) true als de site zijn aanbod met JavaScript laadt
 #   particulier (optioneel) true: iedereen kan er adverteren, dus let op oplichting
@@ -19,28 +20,13 @@
 naam = "MVA (Amsterdamse makelaars)"
 url = "https://mva.nl/locaties/huur/woningen/amsterdam"
 link = '/huur/woningen/[^/?]+$'
-volgende = 'https://mva.nl/locaties/huur/woningen/amsterdam?page={n}'
-max_pagina = 20
+ook = ["https://mva.nl/locaties/huur/woningen/amsterdam-centrum", "https://mva.nl/locaties/huur/woningen/amsterdam-west", "https://mva.nl/locaties/huur/woningen/amsterdam-zuid", "https://mva.nl/locaties/huur/woningen/amsterdam-oost", "https://mva.nl/locaties/huur/woningen/amsterdam-noord", "https://mva.nl/locaties/huur/woningen/amsterdam-nieuw-west"]
 
 [[bron]]
 naam = "Vesteda"
 url = "https://www.vesteda.com/nl/woning-zoeken?placeType=1&sortType=1&radius=5&s=Amsterdam&latitude=52.36757278442383&longitude=4.904139041900635"
 link = '/huurwoningen-[^/]+/[^/]+/[^/]+-\d+$'
 browser = true
-
-[[bron]]
-naam = "MVGM (ikwilhuren.nu)"
-url = "https://ikwilhuren.nu/aanbod/?sort=aanbodDESC&page=1"
-link = '/object/'
-volgende = 'https://ikwilhuren.nu/aanbod/?sort=aanbodDESC&page={n}'
-max_pagina = 90
-
-[[bron]]
-naam = "vb&t"
-url = "https://vbtverhuurmakelaars.nl/woningen"
-link = '/woning/[^/]+$'
-volgende = 'https://vbtverhuurmakelaars.nl/woningen/{n}'
-max_pagina = 30
 
 [[bron]]
 naam = "123Wonen"
@@ -51,132 +37,13 @@ volgende = 'https://www.123wonen.nl/huurwoningen/in/amsterdam/page/{n}'
 max_pagina = 5
 
 [[bron]]
-naam = "LIV Residential"
-url = "https://livresidential.nl/huurwoningen/amsterdam"
-link = '/huurwoningen/[^/]+/[^/]+/[^/]+$'
-
-[[bron]]
-naam = "HouseHunting"
-url = "https://househunting.nl/woningaanbod/?type=for-rent&filter_location=Amsterdam"
-link = '/woningaanbod/[0-9a-f]{8}-[0-9a-f-]+-'
-
-[[bron]]
-naam = "Verhuurtbeter"
-url = "https://www.verhuurtbeter.nl/aanbod"
-link = '-te-huur/'
-
-[[bron]]
-naam = "Bouwinvest"
-url = "https://www.wonenbijbouwinvest.nl/huuraanbod?query=Amsterdam"
-link = '/huuraanbod/\d+/'
-browser = true
-
-[[bron]]
-naam = "De Alliantie vrije sector"
-url = "https://ik-zoek.de-alliantie.nl/huren/vrijesectorwoningen"
-link = '/huren/[^/]+/[^/]+$'
-browser = true
-
-[[bron]]
-naam = "De Alliantie middenhuur"
-url = "https://ik-zoek.de-alliantie.nl/huren/middensegmentwoningen"
-link = '/huren/[^/]+/[^/]+$'
-browser = true
-
-[[bron]]
-naam = "FRIS"
-url = "https://fris.nl/volledige-woningaanbod/"
-link = '/volledige-woningaanbod/[^/]+/$'
-volgende = 'https://fris.nl/volledige-woningaanbod/page/{n}/'
-max_pagina = 5
-
-[[bron]]
 naam = "Amsterdam Housing"
 url = "https://www.amsterdamhousing.com/en/rental-listings"
 link = '/en/[^/]+/[^/]+/[0-9a-f]{24}$'
 browser = true
 
 [[bron]]
-naam = "Expat Housing"
-url = "https://expathousing.com/availableproperties/"
-link = '/available-properties/[^/]+/?$'
-
-[[bron]]
-naam = "Grand Relocation"
-url = "https://www.grandrelocation.nl/woning-aanbod"
-link = '/woning/[^/]+$'
-slug_weg = '-H\d+$'
-browser = true
-
-[[bron]]
-naam = "Housing Experts"
-url = "https://www.housingexperts.nl/woning-aanbod"
-link = '/woning/[^/]+$'
-slug_weg = '-H\d+$'
-browser = true
-
-[[bron]]
-naam = "Ramón Mossel"
-url = "https://www.ramonmossel.nl/woningen/huur/"
-link = '/woning/[^/]+/?$'
-
-[[bron]]
-naam = "Eefje Voogd"
-url = "https://www.eefjevoogd.nl/en/houses/?s=&aanbod%5B%5D=huur"
-
-[[bron]]
 naam = "JLG Real Estate"
 url = "https://jlgrealestate.com/woningen/huur/"
 link = '/woningen/(?:huur|koop-of-huur)/[^/]+/[^/]+/$'
 
-[[bron]]
-naam = "Rappange"
-url = "https://www.rappange.com/huurwoningen"
-
-[[bron]]
-naam = "Parker & Williams"
-url = "https://parkerwilliams.nl/residential-listings/rent"
-link = '/residential-listings/rent/[^/]+/[^/]+/[^/]+$'
-
-[[bron]]
-naam = "ViaDaan"
-url = "https://viadaan.nl/aanbod"
-link = '/aanbod/[^/]+-h\d+$'
-
-[[bron]]
-naam = "Interhouse"
-url = "https://interhouse.nl/aanbod/?offer=huur"
-browser = true
-
-[[bron]]
-naam = "Koops Makelaardij"
-url = "https://www.koopsmakelaardij.nl/"
-link = '-te-huur/'
-
-[[bron]]
-naam = "ROOFZ"
-url = "https://roofz.eu/huur/woningen"
-link = '/huur/woningen/[^/?]+$'
-browser = true
-
-[[bron]]
-naam = "Holland2Stay (Codomo)"
-url = "https://codomo.eu/homes/nl/en"
-link = '/homes/nl/en/[^/]+/[^/]+/[^/]+$'
-volgende = 'https://codomo.eu/homes/nl/en?page={n}'
-max_pagina = 10
-
-# ---- Bewust uit ----
-# Huurportaal toont hetzelfde aanbod als Rentola, met verdacht goedkope advertenties
-# waarvan de aanbieder niet te controleren is. Aanzetten kan met aan = true.
-
-[[bron]]
-naam = "Huurportaal"
-url = "https://www.huurportaal.nl/huurwoningen/amsterdam"
-link = '/listings/[^/]+$'
-slug_weg = '-[pd][0-9a-f]{5,6}$'
-particulier = true
-aan = false
-
-# Niet mogelijk: Pararius, Huurwoningen.nl, Hausing, REBO, Valerius Rentals, The Property
-# Agency, Wooove en Perfect Housing weigeren automatisch bezoek. Hun aanbod komt deels via MVA.
