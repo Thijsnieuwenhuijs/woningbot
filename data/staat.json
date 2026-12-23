@@ -39,7 +39,7 @@
    "browser_geprobeerd": "2026-12-23",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "fout: ConnectTimeout (timed out)"
+   "status": "werkt"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -111,7 +111,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "fout: ConnectionError (unreachable)"
+   "status": "werkt"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
