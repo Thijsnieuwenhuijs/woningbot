@@ -1,6 +1,6 @@
 # Woningbot
 
-Checkt elke 10 minuten huursites in Amsterdam en stuurt passende woningen naar jullie Telegram-groep. Draait gratis op GitHub.
+Checkt elk uur huursites in Amsterdam en stuurt passende woningen naar jullie Telegram-groep. Draait gratis op GitHub.
 
 ## Instellen
 
@@ -27,12 +27,24 @@ Pararius, Huurwoningen.nl en Hausing weigeren automatisch bezoek. Funda en Kamer
 
 De bot leest alleen en verandert niets in de mailbox. Dit onderdeel is nog niet met echte alertmails getest.
 
+## Zelf een ronde starten
+
+- **Telefoon of browser:** [Actions > Woningbot](https://github.com/Thijsnieuwenhuijs/woningbot/actions/workflows/woningbot.yml) > *Run workflow*.
+- **Terminal op de Mac:** eenmalig `brew install gh` en `gh auth login`, daarna:
+
+  ```
+  gh workflow run woningbot.yml -R Thijsnieuwenhuijs/woningbot
+  ```
+
+Kies bij *Run workflow* de optie `alles` om het hele huidige aanbod opnieuw te krijgen, ook wat al gemeld is.
+
 ## Goed om te weten
 
 - GitHub start geplande taken soms later dan gepland, vooral op drukke momenten.
 - De repo moet openbaar zijn: met een besloten repo zijn de gratis minuten te snel op. Iedereen kan dan de filters en de gemelde woningen zien, maar niet de secrets.
+- De bot filtert op prijs en minimaal 2 slaapkamers, en slaat Amsterdam-Noord over (postcode 1020 t/m 1039). Aanpassen kan in `config.toml`.
 - De bot volgt `robots.txt`, maakt zich bekend als bot en stopt 24 uur met een site die hem weigert.
-- Staat iets niet in het overzicht van de site (bijvoorbeeld m² of slaapkamers), dan krijg je de woning toch, met een vraagteken erbij.
+- Ontbreken m² of slaapkamers, dan krijg je de woning toch, met een vraagteken erbij.
 - **Klaar met zoeken?** *Actions > Woningbot > ... > Disable workflow*.
 
 Tests draaien: `pip install -r requirements.txt pytest && pytest`

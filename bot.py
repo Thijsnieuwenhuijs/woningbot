@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Woningbot: checkt huursites en stuurt passende woningen naar jullie Telegram.
 
-  python bot.py              één ronde (dit doet GitHub elke 10 minuten)
+  python bot.py              één ronde (dit doet GitHub elk uur)
   python bot.py --controle   test alle bronnen en maakt een overzicht, stuurt geen woningen
   python bot.py --chat-id    laat de bot in Telegram antwoorden met jullie chat-ID
+  python bot.py --chat-test  controleert waar de meldingen heen gaan (groep of privé)
+  python bot.py --alles      stuurt alles wat nu past in één overzicht, ook wat al gemeld is
   python bot.py --droog      één ronde, maar print de woningen in plaats van ze te sturen
 
 De bot houdt zich aan robots.txt, maakt zich bekend als bot en stopt 24 uur
@@ -23,6 +25,7 @@ import re
 import sys
 import time
 import tomllib
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -33,7 +36,7 @@ from bs4 import BeautifulSoup
 
 MAP = Path(__file__).resolve().parent
 STAAT = MAP / "data" / "staat.json"
-AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt elke 10 min)"
+AGENT = "Woningbot/1.0 (persoonlijke woningzoeker; checkt elk uur)"
 TELEGRAM = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
 MAX_LOSSE_BERICHTEN = 12
 VANDAAG = dt.date.today().isoformat()
@@ -243,6 +246,44 @@ def past(w: Woning, f: dict, bron: dict) -> bool:
     return not any(re.search(rf"(?<!\w){re.escape(x)}(?!\w)", w.tekst, re.I) for x in f["uitsluiten"])
 
 
+PDOK = os.environ.get("PDOK_API", "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free")
+SOORT = re.compile(r"^(?:(?:te huur|nieuw|appartement|eengezinswoning|benedenwoning|bovenwoning|maisonnette|studio|woning|huis|"
+                   r"penthouse|amsterdam)\b[\s:,-]*)+", re.I)
+
+
+def straat_van(titel: str) -> str:
+    return re.split(r"\s\d|,|\(|\s[–-]\s", SOORT.sub("", titel))[0].strip()
+
+
+def zoek_postcode(titel: str, plaats: str, bekend: dict) -> int | None:
+    """Zoekt de straat op in het adressenregister (PDOK, van de overheid) en onthoudt het antwoord."""
+    straat = straat_van(titel)
+    kern = lambda s: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).lower())
+    if len(kern(straat)) < 5:
+        return None
+    if straat not in bekend:
+        try:
+            r = requests.get(PDOK, params={"q": f"{straat} {plaats}", "fq": ["type:adres", f'woonplaatsnaam:"{plaats}"', "postcode:[* TO *]"],
+                                           "fl": "straatnaam postcode", "rows": 25},
+                             headers={"User-Agent": AGENT}, timeout=15)
+            r.raise_for_status()
+            docs = r.json()["response"]["docs"]
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  ! adres opzoeken mislukt voor {straat}: {type(e).__name__}")
+            return None  # volgende ronde opnieuw proberen
+        # Niet elk adres in het register heeft een postcode: neem het eerste dat in deze straat ligt en er een heeft.
+        namen = lambda d: kern(d.get("straatnaam", ""))
+        bekend[straat] = next((int(d["postcode"][:4]) for d in docs if d.get("postcode") and namen(d)
+                               and (namen(d) in kern(straat) or kern(straat) in namen(d))), 0)
+    return bekend[straat] or None
+
+
+def in_goede_buurt(w: Woning, f: dict) -> bool:
+    if w.postcode:
+        return not any(van <= w.postcode <= tot for van, tot in f.get("niet_postcodes", []))
+    return not any(re.search(rf"(?<!\w){re.escape(b)}(?!\w)", w.tekst, re.I) for b in f.get("niet_buurten", []))
+
+
 def geef_opmerkingen(w: Woning, f: dict, bron: dict) -> None:
     if DELEN_NEE.search(w.tekst):
         w.opmerkingen.append("🚫 Volgens de advertentie geen woningdelers")
@@ -252,7 +293,7 @@ def geef_opmerkingen(w: Woning, f: dict, bron: dict) -> None:
         w.opmerkingen.append("⭐ Voorkeursbuurt")
     if bron.get("particulier") and w.m2 and w.prijs / w.m2 < 16:
         w.opmerkingen.append("⚠️ Verdacht goedkoop: betaal niets voor een bezichtiging")
-    onbekend = [n for n, v in (("m²", w.m2), ("slaapkamers", w.slaapkamers)) if v is None]
+    onbekend = [n for n, v in (("m²", w.m2), ("slaapkamers", w.slaapkamers), ("buurt", w.postcode)) if v is None]
     if onbekend:
         w.opmerkingen.append("❔ Niet gevonden: " + " en ".join(onbekend))
 
@@ -302,7 +343,13 @@ class Ophaler:
         self._pw = self._browser = None
 
     def _get(self, url: str) -> requests.Response:
-        return requests.get(url, headers={"User-Agent": AGENT, "Accept-Language": "nl,en;q=0.8"}, timeout=25)
+        for poging in (1, 2):
+            try:
+                return requests.get(url, headers={"User-Agent": AGENT, "Accept-Language": "nl,en;q=0.8"}, timeout=25)
+            except (requests.ConnectionError, requests.Timeout):
+                if poging == 2:
+                    raise
+                time.sleep(3)  # een haperende verbinding krijgt één herkansing
 
     def controleer_robots(self, url: str) -> None:
         d = urlsplit(url)
@@ -373,12 +420,12 @@ def paginas(bron: dict, eerste_keer: bool) -> list[str]:
     lijst = [bron["url"], *bron.get("ook", [])]
     if "volgende" in bron:
         rest = [bron["volgende"].format(n=n) for n in range(2, bron["max_pagina"] + 1)]
-        per_ronde = 4
+        per_ronde = 8
         if eerste_keer or len(rest) <= per_ronde:
             lijst += rest
         else:
             groepen = -(-len(rest) // per_ronde)
-            begin = (int(time.time()) // 600 % groepen) * per_ronde
+            begin = (int(time.time()) // 3600 % groepen) * per_ronde
             lijst += rest[begin:begin + per_ronde]
     return lijst
 
@@ -422,7 +469,7 @@ def lees_advertentie(w: Woning, ophaler: Ophaler, f: dict) -> bool:
     w.postcode = w.postcode or lees_postcode(tekst)
     if m := DELEN_NEE.search(tekst) or DELEN_JA_STRENG.search(tekst):
         w.tekst += f" {m.group(0)}"
-    return (w.m2 or 999) >= f["min_m2"] and (9 if w.slaapkamers is None else w.slaapkamers) >= f["min_slaapkamers"]
+    return in_goede_buurt(w, f) and (w.m2 or 999) >= f["min_m2"] and (9 if w.slaapkamers is None else w.slaapkamers) >= f["min_slaapkamers"]
 
 
 # ----------------------------------------------------------------------- mail
@@ -490,6 +537,12 @@ class Telegram:
         return bool(self.roep("sendMessage", chat_id=self.chat, text=tekst, parse_mode="HTML",
                               link_preview_options={"is_disabled": not url}, **extra).get("ok"))
 
+    def test_chat(self) -> int:
+        """Print alleen het soort chat: de logs van een openbare repo zijn voor iedereen te lezen."""
+        soort = self.roep("getChat", chat_id=self.chat).get("result", {}).get("type")
+        print(f"Soort chat: {soort or 'niet gevonden'}")
+        return 0 if soort in ("group", "supergroup") else 1
+
     def meld_chat_ids(self) -> int:
         chats = {}
         for u in self.roep("getUpdates").get("result", []):
@@ -534,7 +587,7 @@ def lijstbericht(kop: str, woningen: list[Woning]) -> list[str]:
 # ---------------------------------------------------------------------- ronde
 
 def laad_staat() -> dict:
-    basis = {"gemeld": {}, "vingerafdrukken": {}, "bronnen": {}}
+    basis = {"gemeld": {}, "vingerafdrukken": {}, "bronnen": {}, "straten": {}}
     if STAAT.exists():
         basis |= json.loads(STAAT.read_text("utf-8"))
     return basis
@@ -566,6 +619,9 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
             return [], f"geweigerd: {e}"
         except Exception as e:
             reden = str(e) if isinstance(e, ConnectionError) and not isinstance(e, requests.RequestException) else type(e).__name__
+            if isinstance(e, requests.RequestException) or reden == "Error":
+                diep = re.findall(r"Name or service|refused|reset|timed out|unreachable|CERTIFICATE\w*|net::\w+|Timeout", str(e))
+                reden += f" ({diep[-1]})" if diep else ""
             return [], f"fout: {reden}"[:120]
 
     actief = []
@@ -586,9 +642,11 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
         zeker = b.get("browser") or info(b).get("browser")
         proef = uit.get(b["naam"], ([], ""))[1] == "leeg" and (controle or info(b).get("browser_geprobeerd") != VANDAAG)
         if zeker or proef:
-            uit[b["naam"]] = probeer(b, ophaler.met_browser)
+            resultaat = probeer(b, ophaler.met_browser)
             info(b)["browser_geprobeerd"] = VANDAAG
-            if proef and uit[b["naam"]][1] == "werkt":
+            if zeker or resultaat[1] == "werkt":
+                uit[b["naam"]] = resultaat
+            if proef and resultaat[1] == "werkt" and not info(b).get("laatst_ok"):
                 info(b)["browser"] = True
     ophaler.sluit()
 
@@ -604,12 +662,18 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
     return [(b, *uit[b["naam"]]) for b in bronnen]
 
 
-def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
+def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> int:
     f, staat, tg = cfg["filters"], laad_staat(), Telegram(droog)
     if not droog and not (tg.token and tg.chat):
-        # Geen fout: anders mailt GitHub je elke 10 minuten zolang de bot niet is ingesteld.
+        # Geen fout: anders mailt GitHub je elk uur zolang de bot niet is ingesteld.
         print("::warning::TELEGRAM_TOKEN of TELEGRAM_CHAT_ID ontbreekt nog. Zie README.md.")
         return 0
+
+    al_gemeld, al_gestart = {}, {}
+    if droog or alles:  # ook tonen wat al eens gemeld is; daarna weer onthouden
+        al_gemeld = staat["gemeld"]
+        al_gestart = {n: i.pop("gestart") for n, i in staat["bronnen"].items() if "gestart" in i}
+        staat["gemeld"], staat["vingerafdrukken"] = {}, {}
 
     resultaten = haal_alles(bronnen, staat, controle=False)
     try:
@@ -621,13 +685,19 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         resultaten.append(({"naam": "mail"}, post, "werkt"))
         staat["bronnen"].setdefault("mail", {})["laatst_ok"] = VANDAAG
 
-    start, nieuw = [], []
+    start, nieuw, verkeerde_buurt = [], [], 0
     for bron, woningen, status in resultaten:
         info = staat["bronnen"].setdefault(bron["naam"], {})
         treffers = 0
         for w in woningen:
             sleutel = f"mail:{w.vingerafdruk}" if bron["naam"] == "mail" else w.url
             if not past(w, f, bron):
+                continue
+            w.postcode = w.postcode or zoek_postcode(w.titel, bron.get("plaats") or f["plaatsen"][0], staat["straten"])
+            if not in_goede_buurt(w, f):
+                verkeerde_buurt += 1
+                if droog:
+                    print(f"  - buurt: {w.titel} ({w.postcode or 'op naam'})")
                 continue
             treffers += 1
             if sleutel in staat["gemeld"]:
@@ -644,13 +714,15 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         print(f"{bron['naam']:28} {status:40} {len(woningen):4} gelezen, {treffers:3} passen")
 
     # Van nieuwe woningen de advertentie zelf lezen: die vult m², slaapkamers en regels aan.
-    te_lezen = [p for p in nieuw if p[1].bronregels["naam"] != "mail"]
+    # Bij het startoverzicht alleen als het aantal slaapkamers nog onbekend is.
+    te_lezen = [p for p in nieuw + [p for p in start if p[1].slaapkamers is None] if p[1].bronregels["naam"] != "mail"]
     ophaler = Ophaler()
     with ThreadPoolExecutor(6) as pool:
         goed = dict(zip([s for s, _ in te_lezen], pool.map(lambda p: lees_advertentie(p[1], ophaler, f), te_lezen)))
     for s in [s for s, ok in goed.items() if not ok]:
         staat["gemeld"][s] = VANDAAG
     nieuw = [p for p in nieuw if goed.get(p[0], True)]
+    start = [p for p in start if goed.get(p[0], True)]
     for _, w in nieuw + start:
         geef_opmerkingen(w, f, w.bronregels)
 
@@ -679,10 +751,15 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         for bron, woningen, _ in resultaten:
             if woningen:
                 staat["bronnen"][bron["naam"]].setdefault("gestart", VANDAAG)
+    staat["gemeld"] = al_gemeld | staat["gemeld"]
+    for naam, datum in al_gestart.items():
+        staat["bronnen"][naam].setdefault("gestart", datum)
     waarschuw_bij_stilte(staat, bronnen, tg)
     if not droog:
         bewaar_staat(staat)
-    print(f"\n{len(nieuw)} nieuw, {len(start)} uit bestaand aanbod.")
+    if droog:
+        print("  straten:", ", ".join(f"{k}={v}" for k, v in sorted(staat["straten"].items())))
+    print(f"\n{len(nieuw)} nieuw, {len(start)} uit bestaand aanbod, {verkeerde_buurt} overgeslagen vanwege de buurt.")
     return 1 if fouten else 0
 
 
@@ -732,17 +809,19 @@ def controle(cfg: dict, bronnen: list[dict]) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     keuze = ap.add_mutually_exclusive_group()
-    for vlag in ("--controle", "--chat-id", "--droog"):
+    for vlag in ("--controle", "--chat-id", "--droog", "--alles", "--chat-test"):
         keuze.add_argument(vlag, action="store_true")
     a = ap.parse_args()
     cfg = tomllib.loads((MAP / "config.toml").read_text("utf-8"))
     bronnen = [b for b in tomllib.loads((MAP / "bronnen.toml").read_text("utf-8"))["bron"] if b.get("aan", True)]
+    if a.chat_test:
+        return Telegram(False).test_chat()
     if a.chat_id:
         n = Telegram(False).meld_chat_ids()
         print(f"Chat-ID gestuurd naar {n} chat(s)." if n else
               "Geen chats gevonden. Stuur eerst /start in de groep met je bot en probeer het opnieuw.")
         return 0 if n else 1
-    return controle(cfg, bronnen) if a.controle else ronde(cfg, bronnen, a.droog)
+    return controle(cfg, bronnen) if a.controle else ronde(cfg, bronnen, a.droog, a.alles)
 
 
 if __name__ == "__main__":
