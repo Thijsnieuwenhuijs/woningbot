@@ -62,7 +62,7 @@
    "browser_geprobeerd": "2026-12-23",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "leeg"
+   "status": "werkt"
   },
   "Het Stadshuis": {
    "gestart": "2026-12-23",
@@ -123,7 +123,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "werkt"
+   "status": "fout: ConnectionError (unreachable)"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -215,7 +215,7 @@
   "afgesloten": true,
   "datum": "2026-12-23",
   "nieuw": 0,
-  "rondes": 0
+  "rondes": 1
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-23",
