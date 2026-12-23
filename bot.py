@@ -302,7 +302,13 @@ class Ophaler:
         self._pw = self._browser = None
 
     def _get(self, url: str) -> requests.Response:
-        return requests.get(url, headers={"User-Agent": AGENT, "Accept-Language": "nl,en;q=0.8"}, timeout=25)
+        for poging in (1, 2):
+            try:
+                return requests.get(url, headers={"User-Agent": AGENT, "Accept-Language": "nl,en;q=0.8"}, timeout=25)
+            except (requests.ConnectionError, requests.Timeout):
+                if poging == 2:
+                    raise
+                time.sleep(3)  # een haperende verbinding krijgt één herkansing
 
     def controleer_robots(self, url: str) -> None:
         d = urlsplit(url)
@@ -566,6 +572,9 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
             return [], f"geweigerd: {e}"
         except Exception as e:
             reden = str(e) if isinstance(e, ConnectionError) and not isinstance(e, requests.RequestException) else type(e).__name__
+            if isinstance(e, requests.RequestException) or reden == "Error":
+                diep = re.findall(r"Name or service|refused|reset|timed out|unreachable|CERTIFICATE\w*|net::\w+|Timeout", str(e))
+                reden += f" ({diep[-1]})" if diep else ""
             return [], f"fout: {reden}"[:120]
 
     actief = []
@@ -586,9 +595,11 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
         zeker = b.get("browser") or info(b).get("browser")
         proef = uit.get(b["naam"], ([], ""))[1] == "leeg" and (controle or info(b).get("browser_geprobeerd") != VANDAAG)
         if zeker or proef:
-            uit[b["naam"]] = probeer(b, ophaler.met_browser)
+            resultaat = probeer(b, ophaler.met_browser)
             info(b)["browser_geprobeerd"] = VANDAAG
-            if proef and uit[b["naam"]][1] == "werkt":
+            if zeker or resultaat[1] == "werkt":
+                uit[b["naam"]] = resultaat
+            if proef and resultaat[1] == "werkt" and not info(b).get("laatst_ok"):
                 info(b)["browser"] = True
     ophaler.sluit()
 
