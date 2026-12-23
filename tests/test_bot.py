@@ -22,7 +22,7 @@ def test_prijs(t, v): assert bot.lees_prijs(t) == v
 
 @pytest.mark.parametrize("t,v", [
     ("58 m² slaapkamer(s) 2 Appartement", 2), ("58 m2 slaapkamer(s) 3", 3), ("2 slaapkamers 68 m²", 2),
-    ("Slaapkamers: 3", 3), ("3 kamers", 2), ("2 kamer(s)", 1), ("90 m²", None), ("2 bedrooms", 2)])
+    ("Slaapkamers: 3", 3), ("3 kamers", 2), ("Kamers: 3 Woonoppervlak: 90 m²", 2), ("2 kamer(s)", 1), ("90 m²", None), ("2 bedrooms", 2)])
 def test_slaapkamers(t, v): assert bot.lees_slaapkamers(t) == v
 
 
@@ -82,6 +82,15 @@ def test_amsterdamseweg_is_niet_amsterdam():
     assert not bot.past(w, F, {})
 
 
+def test_titel_uit_adres():
+    h = '<div><a href="/appartement-te-huur/amsterdam/leidsekruisstraat/11119686.html"><h3>Amsterdam</h3> € 2.150 72 m 2</a></div>'
+    w, = bot.lees_woningen(h, "https://k.nl/", {"naam": "k", "link": "-te-huur/"})
+    assert (w.titel, w.m2) == ("Leidsekruisstraat", 72)
+    b = {"naam": "1", "link": "/huur/", "slug_weg": r"-\d+-\d+$"}
+    w, = bot.lees_woningen('<a href="/huur/amsterdam/flat/nida+senffstraat-3645-14">€ 2.350 80㎡</a>', "https://k.nl/", b)
+    assert (w.titel, w.m2) == ("Nida Senffstraat", 80)
+
+
 def test_mail():
     m = EmailMessage(); m["From"] = "alerts@pararius.nl"; m.set_content("x")
     m.add_alternative("""<table><tr><td><a href="https://click.x.com/abc"><h3>Appartement Overtoom 12</h3></a> 1054 HJ Amsterdam € 2.300 p.m. 70 m² 3 kamers</td></tr>
@@ -139,6 +148,16 @@ def test_rondes(wereld):
     assert len(w["berichten"]) == 3                                                                # nieuw + in prijs verlaagd
     assert w["berichten"][1]["reply_markup"]["inline_keyboard"][0][0]["url"].endswith("/w/straat-4")
     assert w["agents"] == {bot.AGENT}
+
+
+def test_advertentie_zelf_telt_mee(wereld):
+    w, b = wereld, [bron(wereld)]
+    w["paginas"]["/a"] = (200, kaart(1)); bot.ronde(CFG, b, False); w["berichten"].clear()
+    w["paginas"]["/a"] = (200, kaart(1) + kaart(2) + kaart(3))
+    w["paginas"]["/w/straat-2"] = (200, "<h1>Prinsenstraat</h1><p>Woningdelers zijn niet toegestaan</p>")
+    w["paginas"]["/w/straat-3"] = (200, "<h1>Prinsenstraat</h1><p>1018 AB. Geschikt voor woningdelers</p>")
+    bot.ronde(CFG, b, False)
+    assert len(w["berichten"]) == 1 and "✅" in w["berichten"][0]["text"] and "⭐" in w["berichten"][0]["text"]
 
 
 def test_telegram_storing_verliest_niets(wereld):
@@ -220,7 +239,7 @@ def test_bronnen_en_config_kloppen():
           "Amsterdam Housing": "https://www.amsterdamhousing.com/en/amsterdam/osdorper-ban/6b2a5e1eb3071b0007a1876b",
           "Expat Housing": "https://expathousing.com/available-properties/anna-blamansingel-1102sx-amsterdam-3346/",
           "Huurportaal": "https://huurportaal.nl/listings/appartement-te-huur-paa5f30",
-          "MVA (Amsterdamse makelaars)": "https://mva.nl/huurwoningen/pelikaanstraat-16-1-amsterdam/",
+          "MVA (Amsterdamse makelaars)": "https://mva.nl/huur/woningen/vrolikstraat-58-2",
           "Vesteda": "https://www.vesteda.com/nl/huurwoningen-amsterdam/de-europa/overhoeksparklaan-180-amsterdam-19930"}
     per = {b["naam"]: b for b in bs}
     for n, u in vb.items(): assert bot.is_detail(u, per[n]["url"], per[n]["link"]), n
