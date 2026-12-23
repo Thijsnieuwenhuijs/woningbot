@@ -35,5 +35,18 @@ for l in open("diag.txt"):
     if l: d = l.split(); toon(d[0], "b" in d[1:], "d" in d[1:], "k" in d[1:])
 
 r=BeautifulSoup(o._get('https://www.rotsvast.nl/wonen/').text,'lxml')
-print('@@ ROTS',[a['href'] for a in r.find_all('a',href=True)][38:70])
+print('@@ ROTS',[a['href'] for a in r.find_all('a',href=True)][70:123])
+for x in r.find_all(string=re.compile(r"p\.?/?m|per maand|Amsterdam"))[:6]: print("@R", re.sub(r"\s+"," ",x.parent.parent.get_text(" ",strip=True))[:160])
+B=[{"naam":"Het Stadshuis","url":"https://hetstadshuis.nl/te-huur/","plaats":"Amsterdam"},
+ {"naam":"MvA","url":"https://www.makelaarsvan.amsterdam/aanbod/","link":r"/aanbod/am\d+/"},
+ {"naam":"FK","url":"https://fransenkroes.nl/aanbod/","link":r"/woning/[^/]+/?$"},
+ {"naam":"SH","url":"https://www.smitenheinen.nl/aanbod"},
+ {"naam":"BC","url":"https://www.thebrokersclub.nl/aanbod","link":r"/aanbod/\d+/AM\d+$"}]
+import tomllib
+F=tomllib.loads(open("config.toml").read())["filters"]
+for b in B:
+    for h,n in ((o.gewoon,"gewoon"),(o.met_browser,"browser")):
+        try:
+            ws=bot.lees_woningen(h(b["url"]),b["url"],b); print("@W",b["naam"],n,len(ws),"past",sum(bot.past(w,F,b) for w in ws),[(w.titel[:30],w.prijs,w.m2,w.slaapkamers) for w in ws[:4]])
+        except Exception as e: print("@W",b["naam"],n,type(e).__name__,str(e)[:80])
 o.sluit()

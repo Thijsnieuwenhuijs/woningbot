@@ -1,35 +1,12 @@
-https://www.thebrokersclub.nl/aanbod d k
-https://hetstadshuis.nl/te-huur/ d k
-https://www.thuysmakelaardij.nl/nl/woningaanbod/huur?salesRentals=rentals k
-https://www.hoen.nl/aanbodhuurwoningen k
-https://www.hoen.nl/huurwoningen k
-https://krk.nl/wonen/aanbod?type=huur k
-https://krk.nl/wonen/aanbod/huur k
-https://krk.nl/diensten/woning-huren k
-https://www.rochdale.nl/woning-zoeken/vrije-sector-huur/ k
-https://www.amsterdamwonen.nl/aanbod?city=Amsterdam k
-https://www.amsterdamwonen.nl/ b k
+https://www.makelaarsvan.amsterdam/aanbod/ d
+https://www.makelaarsvan.amsterdam/aanbod/?type=huur k
+https://fransenkroes.nl/aanbod/ d k
+https://www.smitenheinen.nl/aanbod b d k
+https://www.rochdale.nl/aanbod/?view=list&page=1&size=30&sorting=published-&advertisementType=rent b k
+https://www.thebrokersclub.nl/aanbod b k
+https://www.thuysmakelaardij.nl/nl/woningaanbod/huur?salesRentals=rentals b k
+https://www.hoen.nl/huurwoningen b k
 https://www.vanhuisuit.nl/ d
-https://vanhuisuitmakelaardij.nl/ d
-https://www.vischenvanzeggelaar.nl/ d
-https://www.vvz.nl/
-https://www.makelaars-in-amsterdam.nl/ d k
-https://www.nederwoon.nl/voor-huurders/huurwoning-aanbod k
-https://www.expatrentals.eu/country/netherlands/amsterdam k
-https://heimstaden.com/nl/huurwoningen/ b k
-https://rental-housing.nl/ d
-https://www.stadgenoot.nl/ b k
-https://www.ymere.nl/ik-zoek/ d
-https://www.rotsvast.nl/wonen/?type=2&city=Amsterdam k
-https://www.linger.nl/ d
-https://www.carlavandenbrink.nl/ d
-https://www.fransenkroes.nl/ d
-https://www.mokummakelaars.nl/ d
-https://www.brockhoff.nl/ d
-https://www.heeren.nl/ 
-https://www.smitenheinen.nl/ d
-https://www.cocodemeyere.nl/ d
-https://www.amsterdamatyourdoorstep.nl/ d
-https://www.edinburghrentals.nl/
-https://www.eigen-haard.nl/
-https://www.engelvoelkers.com/nl/nl/te-huur/amsterdam
+https://www.rotsvast.nl/huren/ d k
+https://krk.nl/wonen/aanbod?type=huur b k
+https://www.ymere.nl/ik-zoek/middenhuur-en-vrije-sector/ d
