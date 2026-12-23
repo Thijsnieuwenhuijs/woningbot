@@ -107,6 +107,12 @@ def test_titel_uit_adres():
     assert (w.titel, w.m2) == ("Nida Senffstraat", 80)
 
 
+def test_objectnummer_uit_titel():
+    h = '<div><h3><a href="/huren/gerard-doustraat-amsterdam-h102601318/">Gerard Doustraat Amsterdam H102601318</a></h3> € 2.400 70 m²</div>'
+    w, = bot.lees_woningen(h, "https://r.nl/huren/", {"naam": "r", "link": r"/huren/[^/]+-h\d+/?$"})
+    assert w.titel == "Gerard Doustraat"
+
+
 def test_mail():
     m = EmailMessage(); m["From"] = "alerts@pararius.nl"; m.set_content("x")
     m.add_alternative("""<table><tr><td><a href="https://click.x.com/abc"><h3>Appartement Overtoom 12</h3></a> 1054 HJ Amsterdam € 2.300 p.m. 70 m² 3 kamers</td></tr>

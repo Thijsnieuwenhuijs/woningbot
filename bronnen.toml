@@ -167,6 +167,30 @@ link = '/homes/nl/en/[^/]+/[^/]+/[^/]+$'
 volgende = 'https://codomo.eu/homes/nl/en?page={n}'
 max_pagina = 10
 
+[[bron]]
+naam = "Rotsvast"
+url = "https://www.rotsvast.nl/huren/"
+link = '/huren/[^/]+-h\d+/?$'
+volgende = "https://www.rotsvast.nl/huren/page/{n}/"
+max_pagina = 80
+
+[[bron]]
+naam = "The Brokers Club"
+url = "https://www.thebrokersclub.nl/aanbod"
+link = '/aanbod/\d+/AM\d+$'
+browser = true
+
+[[bron]]
+naam = "Het Stadshuis"
+url = "https://hetstadshuis.nl/te-huur/"
+plaats = "Amsterdam"
+
+[[bron]]
+naam = "'t Huys Makelaardij"
+url = "https://www.thuysmakelaardij.nl/nl/woningaanbod/huur?salesRentals=rentals"
+link = '/woningaanbod/woning/[^/]+/[^/]+/[0-9a-f]{24}$'
+browser = true
+
 # ---- Bewust uit ----
 # Huurportaal toont hetzelfde aanbod als Rentola, met verdacht goedkope advertenties
 # waarvan de aanbieder niet te controleren is. Aanzetten kan met aan = true.
@@ -179,5 +203,6 @@ slug_weg = '-[pd][0-9a-f]{5,6}$'
 particulier = true
 aan = false
 
+# Funda verbiedt scrapen in de voorwaarden zonder schriftelijke toestemming.
 # Niet mogelijk: Pararius, Huurwoningen.nl, Hausing, REBO, Valerius Rentals, The Property
 # Agency, Wooove en Perfect Housing weigeren automatisch bezoek. Hun aanbod komt deels via MVA.

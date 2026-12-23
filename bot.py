@@ -202,6 +202,7 @@ def lees_titel(blok, url: str, slug_weg: str | None = None) -> str:
     kandidaten = [tekst_van(k) for k in blok.find_all(["h1", "h2", "h3", "h4", "h5"])]
     kandidaten += [tekst_van(k) for k in blok.find_all("a")]
     for k in kandidaten:
+        k = re.sub(r"(?:\s+Amsterdam)?\s+H\d{6,}$", "", k)  # objectnummer van de makelaar
         if 4 <= len(k) <= 70 and re.search(r"[a-z]{3}", k, re.I) and "€" not in k \
                 and not is_weg(k) and not PLAATS.match(k) \
                 and not re.match(r"(bekijk|lees|meer|view|details|toon|reageer|nieuw|beschikbaar)\b", k, re.I):
