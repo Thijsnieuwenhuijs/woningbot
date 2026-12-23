@@ -46,6 +46,15 @@ def test_delen_in_menu_telt_niet():
     assert s.search("woningdelers toegestaan")
 
 
+def test_alleen_prijs_filtert():
+    import tomllib
+    f = tomllib.loads((bot.MAP / "config.toml").read_text())["filters"]
+    def w(t, **k): return bot.Woning("https://x.nl/w", "x", "Straat 1", "Amsterdam " + t, **{"prijs": 1500, **k})
+    assert bot.past(w("Geen woningdelers", m2=30, slaapkamers=0), f, {}) and bot.past(w("Alleen studenten"), f, {})
+    assert not bot.past(w("", prijs=2600), f, {}) and not bot.past(w("65+"), f, {}) and not bot.past(w("Gereserveerd"), f, {})
+    assert bot.kenmerken(w("", slaapkamers=0)) == "€1.500 · studio"
+
+
 def test_robots():
     r = bot.Robots("User-agent: *\nDisallow: /*?page=\nAllow: /aanbod\nDisallow: /prive/\nDisallow: /x$\n\nUser-agent: GPTBot\nDisallow: /")
     assert r.mag("https://a.nl/aanbod") and r.mag("https://a.nl/xy") and r.mag("https://a.nl/")
@@ -163,7 +172,8 @@ def test_advertentie_zelf_telt_mee(wereld):
     w["paginas"]["/w/straat-2"] = (200, "<h1>Prinsenstraat</h1><p>Woningdelers zijn niet toegestaan</p>")
     w["paginas"]["/w/straat-3"] = (200, "<h1>Prinsenstraat</h1><p>1018 AB. Geschikt voor woningdelers</p>")
     bot.ronde(CFG, b, False)
-    assert len(w["berichten"]) == 1 and "✅" in w["berichten"][0]["text"] and "⭐" in w["berichten"][0]["text"]
+    a, b = [m["text"] for m in w["berichten"]]
+    assert "🚫" in a and "✅" in b and "⭐" in b      # opmerking, geen filter
 
 
 def test_telegram_storing_verliest_niets(wereld):
