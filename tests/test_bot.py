@@ -46,11 +46,12 @@ def test_delen_in_menu_telt_niet():
     assert s.search("woningdelers toegestaan")
 
 
-def test_alleen_prijs_filtert():
+def test_filters_in_config():
     import tomllib
     f = tomllib.loads((bot.MAP / "config.toml").read_text())["filters"]
     def w(t, **k): return bot.Woning("https://x.nl/w", "x", "Straat 1", "Amsterdam " + t, **{"prijs": 1500, **k})
-    assert bot.past(w("Geen woningdelers", m2=30, slaapkamers=0), f, {}) and bot.past(w("Alleen studenten"), f, {})
+    assert bot.past(w("Geen woningdelers", m2=45, slaapkamers=2), f, {}) and bot.past(w("Alleen studenten"), f, {})
+    assert not bot.past(w("", slaapkamers=1), f, {}) and bot.past(w("", slaapkamers=None), f, {})
     assert not bot.past(w("", prijs=2600), f, {}) and not bot.past(w("65+"), f, {}) and not bot.past(w("Gereserveerd"), f, {})
     assert bot.kenmerken(w("", slaapkamers=0)) == "€1.500 · studio"
 
@@ -174,6 +175,14 @@ def test_advertentie_zelf_telt_mee(wereld):
     bot.ronde(CFG, b, False)
     a, b = [m["text"] for m in w["berichten"]]
     assert "🚫" in a and "✅" in b and "⭐" in b      # opmerking, geen filter
+
+
+def test_startoverzicht_zoekt_onbekende_slaapkamers_op(wereld):
+    w = wereld
+    k = lambda n: f'<li><a href="/w/straat-{n}"><h3>Prinsenstraat {n}</h3></a> Amsterdam € {2000 + n} 80 m²</li>'
+    w["paginas"] = {"/a": (200, k(1) + k(2) + k(3)), "/w/straat-1": (200, "<h1>x</h1> 1 slaapkamer"), "/w/straat-2": (200, "<h1>x</h1> 2 slaapkamers")}
+    bot.ronde(CFG, [bron(w)], False)
+    assert "2 woningen die nu al" in w["berichten"][0]["text"] and "straat-1" not in w["berichten"][0]["text"]
 
 
 def test_telegram_storing_verliest_niets(wereld):

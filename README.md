@@ -31,7 +31,7 @@ De bot leest alleen en verandert niets in de mailbox. Dit onderdeel is nog niet 
 
 - GitHub start geplande taken soms later dan gepland, vooral op drukke momenten.
 - De repo moet openbaar zijn: met een besloten repo zijn de gratis minuten te snel op. Iedereen kan dan de filters en de gemelde woningen zien, maar niet de secrets.
-- De bot filtert alleen op prijs. Strenger maken (slaapkamers, m²) kan in `config.toml`.
+- De bot filtert op prijs en minimaal 2 slaapkamers. Aanpassen kan in `config.toml`.
 - De bot volgt `robots.txt`, maakt zich bekend als bot en stopt 24 uur met een site die hem weigert.
 - Ontbreken m² of slaapkamers, dan krijg je de woning toch, met een vraagteken erbij.
 - **Klaar met zoeken?** *Actions > Woningbot > ... > Disable workflow*.

@@ -5,9 +5,10 @@ max_huur = 2500          # per maand, voor jullie samen
 min_huur = 500
 plaatsen = ["Amsterdam"] # bijvoorbeeld ook "Diemen" of "Amstelveen"
 
-# Nu filtert de bot alleen op prijs. Strenger? Zet hier bijvoorbeeld 2 slaapkamers en 50 m².
-min_slaapkamers = 0
-min_m2 = 0
+# Alleen "kamers" vermeld? Dan telt de bot er één af voor de woonkamer (3 kamers = 2 slaapkamers).
+# Staat het aantal nergens, dan krijg je de woning toch, met een vraagteken erbij.
+min_slaapkamers = 2
+min_m2 = 0               # bijvoorbeeld 50
 
 # Staat een van deze woorden in de advertentie, dan krijg je hem niet.
 uitsluiten = ["55+", "55-plus", "65+", "65-plus", "senioren", "seniorenwoning",

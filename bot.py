@@ -655,13 +655,15 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         print(f"{bron['naam']:28} {status:40} {len(woningen):4} gelezen, {treffers:3} passen")
 
     # Van nieuwe woningen de advertentie zelf lezen: die vult m², slaapkamers en regels aan.
-    te_lezen = [p for p in nieuw if p[1].bronregels["naam"] != "mail"]
+    # Bij het startoverzicht alleen als het aantal slaapkamers nog onbekend is.
+    te_lezen = [p for p in nieuw + [p for p in start if p[1].slaapkamers is None] if p[1].bronregels["naam"] != "mail"]
     ophaler = Ophaler()
     with ThreadPoolExecutor(6) as pool:
         goed = dict(zip([s for s, _ in te_lezen], pool.map(lambda p: lees_advertentie(p[1], ophaler, f), te_lezen)))
     for s in [s for s, ok in goed.items() if not ok]:
         staat["gemeld"][s] = VANDAAG
     nieuw = [p for p in nieuw if goed.get(p[0], True)]
+    start = [p for p in start if goed.get(p[0], True)]
     for _, w in nieuw + start:
         geef_opmerkingen(w, f, w.bronregels)
 
