@@ -129,7 +129,7 @@ def wereld(tmp_path, monkeypatch):
             w["agents"].add(self.headers["user-agent"])
             if self.path.startswith("/pdok"):
                 w["opgezocht"].append(self.path)
-                doc = next(([{"straatnaam": s, "postcode": p}] for s, p in w["straten"].items() if s.split()[-1].lower() in self.path.lower()), [])
+                doc = next(([{"straatnaam": "Andere straat", "postcode": "1012AB"}, {"straatnaam": s}, {"straatnaam": s, "postcode": p}] for s, p in w["straten"].items() if s.split()[-1].lower().replace('á', 'a') in self.path.lower()), [])
                 return self.uit(200, json.dumps({"response": {"docs": doc}}), "application/json")
             if self.path == "/robots.txt": return self.uit(200, w["robots"], "text/plain")
             self.uit(*w["paginas"].get(self.path, (404, "")))
@@ -192,7 +192,7 @@ def test_startoverzicht_zoekt_onbekende_slaapkamers_op(wereld):
 def test_noord_valt_af(wereld):
     w = wereld; f = {**F, "niet_postcodes": [[1020, 1039]], "niet_buurten": ["Overhoeks"]}; cfg = {**CFG, "filters": f}
     k = lambda n, t, x="": f'<li><a href="/w/s-{n}"><h3>{t}</h3></a> Amsterdam € {2000 + n} 80 m² 2 slaapkamers {x}</li>'
-    w["straten"] = {"tt. Vasumweg": "1033SG", "Overtoom": "1054HJ", "Maasstraat": "1078HA"}
+    w["straten"] = {"tt. Vásumweg": "1033SG", "Overtoom": "1054HJ", "Maasstraat": "1078HA"}
     w["paginas"]["/a"] = (200, k(1, "Appartement Tt. Vasumweg 32 R3") + k(2, "Overtoom 12") + k(3, "Onbekendelaan 5", "Overhoeks")
                           + k(4, "Grasweg 3", "1031 HW") + k(5, "Kadeplein 9", "1019 AB") + k(6, "Maasstraat 29D") + k(7, "Raadselpad 1"))
     bot.ronde(cfg, [bron(w)], False)

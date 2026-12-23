@@ -23,6 +23,7 @@ import re
 import sys
 import time
 import tomllib
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -255,24 +256,23 @@ def straat_van(titel: str) -> str:
 def zoek_postcode(titel: str, plaats: str, bekend: dict) -> int | None:
     """Zoekt de straat op in het adressenregister (PDOK, van de overheid) en onthoudt het antwoord."""
     straat = straat_van(titel)
-    kern = lambda s: re.sub(r"[^a-z]", "", s.lower())
+    kern = lambda s: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).lower())
     if len(kern(straat)) < 5:
         return None
     if straat not in bekend:
         try:
             r = requests.get(PDOK, params={"q": f"{straat} {plaats}", "fq": ["type:adres", f'woonplaatsnaam:"{plaats}"'],
-                                           "fl": "straatnaam postcode", "rows": 1},
+                                           "fl": "straatnaam postcode", "rows": 25},
                              headers={"User-Agent": AGENT}, timeout=15)
             r.raise_for_status()
             docs = r.json()["response"]["docs"]
         except (requests.RequestException, ValueError, KeyError) as e:
             print(f"  ! adres opzoeken mislukt voor {straat}: {type(e).__name__}")
             return None  # volgende ronde opnieuw proberen
-        naam = kern(docs[0].get("straatnaam", "")) if docs else ""
-        if docs and not (naam in kern(straat) or kern(straat) in naam):
-            print(f"  ? {straat} -> {docs[0]}")
-        klopt = naam and (naam in kern(straat) or kern(straat) in naam)
-        bekend[straat] = int(docs[0]["postcode"][:4]) if klopt and docs[0].get("postcode") else 0
+        # Niet elk adres in het register heeft een postcode: neem het eerste dat in deze straat ligt en er een heeft.
+        namen = lambda d: kern(d.get("straatnaam", ""))
+        bekend[straat] = next((int(d["postcode"][:4]) for d in docs if d.get("postcode") and namen(d)
+                               and (namen(d) in kern(straat) or kern(straat) in namen(d))), 0)
     return bekend[straat] or None
 
 
