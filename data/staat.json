@@ -188,7 +188,7 @@
   "vb&t": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "werkt"
+   "status": "fout: ReadTimeout (timed out)"
   }
  },
  "gemeld": {
@@ -244,6 +244,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1033sm-158-ms-oslofjordweg-2fdafe98c48a7056e8896df23369eff4/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1033sn-14-k1-mt-lincolnweg-650535b16067cc296457322fbf0c1ba4/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1043ch-288-heathrowstraat-b74fb091d4ed131e5f2eacc9373360cb/": "2026-12-23",
+  "https://ikwilhuren.nu/object/amsterdam-1043ch-310-heathrowstraat-9aa64a7b494a2c6549d87d26e3875aea/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1043ch-76-heathrowstraat-58467391f88bd8fdcff9c5706c61d654/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1057ng-3-staalmeesterslaan-c9f282decdb444b386eef9d940bc654e/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1057nl-88-staalmeesterslaan-425bb0737d2096d3ab6497ab3d4f3b1d/": "2026-12-23",
@@ -264,6 +265,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1086va-727-haringbuisdijk-d3baa91521f8828ef48304d2680adf8e/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1086va-845-haringbuisdijk-abd8fde290f35804c4aaf53d61243d5c/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1086va-909-haringbuisdijk-dafce730e10cd59484b49103f93c84c4/": "2026-12-23",
+  "https://ikwilhuren.nu/object/amsterdam-1095mp-206-eef-kamerbeekstraat-c6b96456c6f8cad17c9807f8a77f3df7/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1095pg-445-olga-de-haasstraat-38b846f94a4f0d719f7ad6928ad2fece/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1096ds-274-solitudolaan-91b00991ebabf560c2025138fc55a44e/": "2026-12-23",
   "https://ikwilhuren.nu/object/amsterdam-1096dt-35-lindenhoeveweg-51ab2ab3568636f630c252c266dfd879/": "2026-12-23",
@@ -493,6 +495,10 @@
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
   ],
+  "appartementheathrowstraat|1964": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-23"
+  ],
   "appartementhestiastraat|2251": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
@@ -711,6 +717,10 @@
   ],
   "djambistraat|2450": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-23"
+  ],
+  "eefkamerbeekstraat|1369": [
+   "MVGM (ikwilhuren.nu)",
    "2026-12-23"
   ],
   "eemsstraat|2500": [
