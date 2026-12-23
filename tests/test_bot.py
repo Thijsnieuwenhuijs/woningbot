@@ -208,6 +208,16 @@ def test_noord_valt_af(wereld):
 def test_straat(t, v): assert bot.straat_van(t) == v
 
 
+def test_alles_stuurt_opnieuw_en_onthoudt(wereld):
+    w = wereld; b = [bron(w), bron(w, "B", "/b")]
+    w["paginas"] = {"/a": (200, kaart(1) + kaart(2)), "/b": (200, kaart(7))}; bot.ronde(CFG, b, False); w["berichten"].clear()
+    w["paginas"]["/b"] = (500, "")
+    bot.ronde(CFG, b, False, alles=True)
+    assert len(w["berichten"]) == 1 and "2 woningen die nu al" in w["berichten"][0]["text"]
+    w["paginas"]["/b"] = (200, kaart(7)); w["berichten"].clear()
+    bot.ronde(CFG, b, False); assert not w["berichten"]      # ook de haperende bron blijft onthouden
+
+
 def test_telegram_storing_verliest_niets(wereld):
     w, b = wereld, [bron(wereld)]
     w["paginas"]["/a"] = (200, kaart(1)); bot.ronde(CFG, b, False)

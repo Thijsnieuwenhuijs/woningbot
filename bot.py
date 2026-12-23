@@ -4,6 +4,7 @@
   python bot.py              één ronde (dit doet GitHub elk uur)
   python bot.py --controle   test alle bronnen en maakt een overzicht, stuurt geen woningen
   python bot.py --chat-id    laat de bot in Telegram antwoorden met jullie chat-ID
+  python bot.py --alles      stuurt alles wat nu past in één overzicht, ook wat al gemeld is
   python bot.py --droog      één ronde, maar print de woningen in plaats van ze te sturen
 
 De bot houdt zich aan robots.txt, maakt zich bekend als bot en stopt 24 uur
@@ -654,17 +655,18 @@ def haal_alles(bronnen: list[dict], staat: dict, controle: bool) -> list[tuple[d
     return [(b, *uit[b["naam"]]) for b in bronnen]
 
 
-def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
+def ronde(cfg: dict, bronnen: list[dict], droog: bool, alles: bool = False) -> int:
     f, staat, tg = cfg["filters"], laad_staat(), Telegram(droog)
     if not droog and not (tg.token and tg.chat):
         # Geen fout: anders mailt GitHub je elk uur zolang de bot niet is ingesteld.
         print("::warning::TELEGRAM_TOKEN of TELEGRAM_CHAT_ID ontbreekt nog. Zie README.md.")
         return 0
 
-    if droog:  # een proef toont alles wat nu past, ook wat al eens gemeld is
+    al_gemeld, al_gestart = {}, {}
+    if droog or alles:  # ook tonen wat al eens gemeld is; daarna weer onthouden
+        al_gemeld = staat["gemeld"]
+        al_gestart = {n: i.pop("gestart") for n, i in staat["bronnen"].items() if "gestart" in i}
         staat["gemeld"], staat["vingerafdrukken"] = {}, {}
-        for info in staat["bronnen"].values():
-            info.pop("gestart", None)
 
     resultaten = haal_alles(bronnen, staat, controle=False)
     try:
@@ -742,6 +744,9 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         for bron, woningen, _ in resultaten:
             if woningen:
                 staat["bronnen"][bron["naam"]].setdefault("gestart", VANDAAG)
+    staat["gemeld"] = al_gemeld | staat["gemeld"]
+    for naam, datum in al_gestart.items():
+        staat["bronnen"][naam].setdefault("gestart", datum)
     waarschuw_bij_stilte(staat, bronnen, tg)
     if not droog:
         bewaar_staat(staat)
@@ -797,7 +802,7 @@ def controle(cfg: dict, bronnen: list[dict]) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     keuze = ap.add_mutually_exclusive_group()
-    for vlag in ("--controle", "--chat-id", "--droog"):
+    for vlag in ("--controle", "--chat-id", "--droog", "--alles"):
         keuze.add_argument(vlag, action="store_true")
     a = ap.parse_args()
     cfg = tomllib.loads((MAP / "config.toml").read_text("utf-8"))
@@ -807,7 +812,7 @@ def main() -> int:
         print(f"Chat-ID gestuurd naar {n} chat(s)." if n else
               "Geen chats gevonden. Stuur eerst /start in de groep met je bot en probeer het opnieuw.")
         return 0 if n else 1
-    return controle(cfg, bronnen) if a.controle else ronde(cfg, bronnen, a.droog)
+    return controle(cfg, bronnen) if a.controle else ronde(cfg, bronnen, a.droog, a.alles)
 
 
 if __name__ == "__main__":

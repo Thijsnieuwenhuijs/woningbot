@@ -36,6 +36,8 @@ De bot leest alleen en verandert niets in de mailbox. Dit onderdeel is nog niet 
   gh workflow run woningbot.yml -R Thijsnieuwenhuijs/woningbot
   ```
 
+Kies bij *Run workflow* de optie `alles` om het hele huidige aanbod opnieuw te krijgen, ook wat al gemeld is.
+
 ## Goed om te weten
 
 - GitHub start geplande taken soms later dan gepland, vooral op drukke momenten.
