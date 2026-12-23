@@ -4,6 +4,7 @@
 #   url         de pagina met het huuraanbod
 #   link        (optioneel) patroon waaraan een advertentielink te herkennen is
 #   plaats      (optioneel) alleen invullen als ALLES op die pagina in die plaats ligt
+#   ook         (optioneel) extra pagina's die elke ronde meegaan
 #   volgende    (optioneel) vervolgpagina's, met {n} als paginanummer, plus max_pagina
 #   browser     (optioneel) true als de site zijn aanbod met JavaScript laadt
 #   particulier (optioneel) true: iedereen kan er adverteren, dus let op oplichting
@@ -19,8 +20,7 @@
 naam = "MVA (Amsterdamse makelaars)"
 url = "https://mva.nl/locaties/huur/woningen/amsterdam"
 link = '/huur/woningen/[^/?]+$'
-volgende = 'https://mva.nl/locaties/huur/woningen/amsterdam?page={n}'
-max_pagina = 20
+ook = ["https://mva.nl/locaties/huur/woningen/amsterdam-centrum", "https://mva.nl/locaties/huur/woningen/amsterdam-west", "https://mva.nl/locaties/huur/woningen/amsterdam-zuid", "https://mva.nl/locaties/huur/woningen/amsterdam-oost", "https://mva.nl/locaties/huur/woningen/amsterdam-noord", "https://mva.nl/locaties/huur/woningen/amsterdam-nieuw-west"]
 
 [[bron]]
 naam = "Vesteda"
