@@ -80,7 +80,7 @@ def test_vesteda():
         ("Joan Muyskenweg 4E1", 2180, 87, 2), ("Elzenhagensingel 1135", 1620, 58, 2), ("Clarissenhof 45", 1885, 114, 4)]
     assert [bot.past(w, F, b) for w in ws] == [True, False, False]
     bot.geef_opmerkingen(ws[0], F, b)
-    assert ws[0].opmerkingen == ["✅ Woningdelen staat in de advertentie"]
+    assert ws[0].opmerkingen == ["✅ Woningdelen staat in de advertentie", "❔ Niet gevonden: buurt"]
 
 
 def test_losse_links_zonder_patroon():
@@ -119,7 +119,7 @@ def test_mail():
 
 @pytest.fixture
 def wereld(tmp_path, monkeypatch):
-    w = {"paginas": {}, "robots": "", "berichten": [], "telegram_ok": True, "agents": set()}
+    w = {"paginas": {}, "robots": "", "berichten": [], "telegram_ok": True, "agents": set(), "straten": {}, "opgezocht": []}
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -127,6 +127,10 @@ def wereld(tmp_path, monkeypatch):
             self.send_response(code); self.send_header("content-type", soort); self.end_headers(); self.wfile.write(tekst.encode())
         def do_GET(self):
             w["agents"].add(self.headers["user-agent"])
+            if self.path.startswith("/pdok"):
+                w["opgezocht"].append(self.path)
+                doc = next(([{"straatnaam": s, "postcode": p}] for s, p in w["straten"].items() if s.split()[-1].lower() in self.path.lower()), [])
+                return self.uit(200, json.dumps({"response": {"docs": doc}}), "application/json")
             if self.path == "/robots.txt": return self.uit(200, w["robots"], "text/plain")
             self.uit(*w["paginas"].get(self.path, (404, "")))
         def do_POST(self):
@@ -138,7 +142,7 @@ def wereld(tmp_path, monkeypatch):
 
     s = ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=s.serve_forever, daemon=True).start()
     w["url"] = f"http://127.0.0.1:{s.server_port}"
-    monkeypatch.setattr(bot, "TELEGRAM", w["url"]); monkeypatch.setattr(bot, "STAAT", tmp_path / "d" / "staat.json")
+    monkeypatch.setattr(bot, "PDOK", w["url"] + "/pdok"); monkeypatch.setattr(bot, "TELEGRAM", w["url"]); monkeypatch.setattr(bot, "STAAT", tmp_path / "d" / "staat.json")
     monkeypatch.setattr(bot.time, "sleep", lambda s: None)
     for k, v in {"TELEGRAM_TOKEN": "GEHEIM", "TELEGRAM_CHAT_ID": "-5", "no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}.items(): monkeypatch.setenv(k, v)
     monkeypatch.delenv("MAIL_GEBRUIKER", raising=False)
@@ -183,6 +187,25 @@ def test_startoverzicht_zoekt_onbekende_slaapkamers_op(wereld):
     w["paginas"] = {"/a": (200, k(1) + k(2) + k(3)), "/w/straat-1": (200, "<h1>x</h1> 1 slaapkamer"), "/w/straat-2": (200, "<h1>x</h1> 2 slaapkamers")}
     bot.ronde(CFG, [bron(w)], False)
     assert "2 woningen die nu al" in w["berichten"][0]["text"] and "straat-1" not in w["berichten"][0]["text"]
+
+
+def test_noord_valt_af(wereld):
+    w = wereld; f = {**F, "niet_postcodes": [[1020, 1039]], "niet_buurten": ["Overhoeks"]}; cfg = {**CFG, "filters": f}
+    k = lambda n, t, x="": f'<li><a href="/w/s-{n}"><h3>{t}</h3></a> Amsterdam € {2000 + n} 80 m² 2 slaapkamers {x}</li>'
+    w["straten"] = {"tt. Vasumweg": "1033SG", "Overtoom": "1054HJ", "Maasstraat": "1078HA"}
+    w["paginas"]["/a"] = (200, k(1, "Appartement Tt. Vasumweg 32 R3") + k(2, "Overtoom 12") + k(3, "Onbekendelaan 5", "Overhoeks")
+                          + k(4, "Grasweg 3", "1031 HW") + k(5, "Kadeplein 9", "1019 AB") + k(6, "Maasstraat 29D") + k(7, "Raadselpad 1"))
+    bot.ronde(cfg, [bron(w)], False)
+    t = w["berichten"][0]["text"]
+    assert "4 woningen die nu al" in t and all(x in t for x in ("Overtoom", "Kadeplein", "Maasstraat", "Raadselpad"))
+    n = len(w["opgezocht"]); bot.ronde(cfg, [bron(w)], False)
+    assert len(w["opgezocht"]) == n and len(w["berichten"]) == 1        # antwoorden worden onthouden
+
+
+@pytest.mark.parametrize("t,v", [("Appartement Tt. Vasumweg 32 R3", "Tt. Vasumweg"), ("Amsterdam Grasweg 128", "Grasweg"),
+    ("Eerste Helmersstraat 86 R", "Eerste Helmersstraat"), ("Van Leijenberghlaan 262 – Amsterdam", "Van Leijenberghlaan"),
+    ("Jan van Zutphenstraat 261, Amsterdam", "Jan van Zutphenstraat"), ("Amsterdamseweg 5", "Amsterdamseweg"), ("Nida Senffstraat", "Nida Senffstraat")])
+def test_straat(t, v): assert bot.straat_van(t) == v
 
 
 def test_telegram_storing_verliest_niets(wereld):

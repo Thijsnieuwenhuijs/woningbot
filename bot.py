@@ -243,6 +243,42 @@ def past(w: Woning, f: dict, bron: dict) -> bool:
     return not any(re.search(rf"(?<!\w){re.escape(x)}(?!\w)", w.tekst, re.I) for x in f["uitsluiten"])
 
 
+PDOK = os.environ.get("PDOK_API", "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free")
+SOORT = re.compile(r"^(?:(?:te huur|nieuw|appartement|eengezinswoning|benedenwoning|bovenwoning|maisonnette|studio|woning|huis|"
+                   r"penthouse|amsterdam)\b[\s:,-]*)+", re.I)
+
+
+def straat_van(titel: str) -> str:
+    return re.split(r"\s\d|,|\(|\s[–-]\s", SOORT.sub("", titel))[0].strip()
+
+
+def zoek_postcode(titel: str, plaats: str, bekend: dict) -> int | None:
+    """Zoekt de straat op in het adressenregister (PDOK, van de overheid) en onthoudt het antwoord."""
+    straat = straat_van(titel)
+    kern = lambda s: re.sub(r"[^a-z]", "", s.lower())
+    if len(kern(straat)) < 5:
+        return None
+    if straat not in bekend:
+        try:
+            r = requests.get(PDOK, params={"q": f"{straat} {plaats}", "fq": ["type:adres", f'woonplaatsnaam:"{plaats}"'],
+                                           "fl": "straatnaam postcode", "rows": 1},
+                             headers={"User-Agent": AGENT}, timeout=15)
+            r.raise_for_status()
+            docs = r.json()["response"]["docs"]
+        except (requests.RequestException, ValueError, KeyError):
+            return None  # volgende ronde opnieuw proberen
+        naam = kern(docs[0].get("straatnaam", "")) if docs else ""
+        klopt = naam and (naam in kern(straat) or kern(straat) in naam)
+        bekend[straat] = int(docs[0]["postcode"][:4]) if klopt and docs[0].get("postcode") else 0
+    return bekend[straat] or None
+
+
+def in_goede_buurt(w: Woning, f: dict) -> bool:
+    if w.postcode:
+        return not any(van <= w.postcode <= tot for van, tot in f.get("niet_postcodes", []))
+    return not any(re.search(rf"(?<!\w){re.escape(b)}(?!\w)", w.tekst, re.I) for b in f.get("niet_buurten", []))
+
+
 def geef_opmerkingen(w: Woning, f: dict, bron: dict) -> None:
     if DELEN_NEE.search(w.tekst):
         w.opmerkingen.append("🚫 Volgens de advertentie geen woningdelers")
@@ -252,7 +288,7 @@ def geef_opmerkingen(w: Woning, f: dict, bron: dict) -> None:
         w.opmerkingen.append("⭐ Voorkeursbuurt")
     if bron.get("particulier") and w.m2 and w.prijs / w.m2 < 16:
         w.opmerkingen.append("⚠️ Verdacht goedkoop: betaal niets voor een bezichtiging")
-    onbekend = [n for n, v in (("m²", w.m2), ("slaapkamers", w.slaapkamers)) if v is None]
+    onbekend = [n for n, v in (("m²", w.m2), ("slaapkamers", w.slaapkamers), ("buurt", w.postcode)) if v is None]
     if onbekend:
         w.opmerkingen.append("❔ Niet gevonden: " + " en ".join(onbekend))
 
@@ -428,7 +464,7 @@ def lees_advertentie(w: Woning, ophaler: Ophaler, f: dict) -> bool:
     w.postcode = w.postcode or lees_postcode(tekst)
     if m := DELEN_NEE.search(tekst) or DELEN_JA_STRENG.search(tekst):
         w.tekst += f" {m.group(0)}"
-    return (w.m2 or 999) >= f["min_m2"] and (9 if w.slaapkamers is None else w.slaapkamers) >= f["min_slaapkamers"]
+    return in_goede_buurt(w, f) and (w.m2 or 999) >= f["min_m2"] and (9 if w.slaapkamers is None else w.slaapkamers) >= f["min_slaapkamers"]
 
 
 # ----------------------------------------------------------------------- mail
@@ -540,7 +576,7 @@ def lijstbericht(kop: str, woningen: list[Woning]) -> list[str]:
 # ---------------------------------------------------------------------- ronde
 
 def laad_staat() -> dict:
-    basis = {"gemeld": {}, "vingerafdrukken": {}, "bronnen": {}}
+    basis = {"gemeld": {}, "vingerafdrukken": {}, "bronnen": {}, "straten": {}}
     if STAAT.exists():
         basis |= json.loads(STAAT.read_text("utf-8"))
     return basis
@@ -622,6 +658,11 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         print("::warning::TELEGRAM_TOKEN of TELEGRAM_CHAT_ID ontbreekt nog. Zie README.md.")
         return 0
 
+    if droog:  # een proef toont alles wat nu past, ook wat al eens gemeld is
+        staat["gemeld"], staat["vingerafdrukken"] = {}, {}
+        for info in staat["bronnen"].values():
+            info.pop("gestart", None)
+
     resultaten = haal_alles(bronnen, staat, controle=False)
     try:
         post = lees_mail(cfg["mail"])
@@ -632,13 +673,19 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
         resultaten.append(({"naam": "mail"}, post, "werkt"))
         staat["bronnen"].setdefault("mail", {})["laatst_ok"] = VANDAAG
 
-    start, nieuw = [], []
+    start, nieuw, verkeerde_buurt = [], [], 0
     for bron, woningen, status in resultaten:
         info = staat["bronnen"].setdefault(bron["naam"], {})
         treffers = 0
         for w in woningen:
             sleutel = f"mail:{w.vingerafdruk}" if bron["naam"] == "mail" else w.url
             if not past(w, f, bron):
+                continue
+            w.postcode = w.postcode or zoek_postcode(w.titel, bron.get("plaats") or f["plaatsen"][0], staat["straten"])
+            if not in_goede_buurt(w, f):
+                verkeerde_buurt += 1
+                if droog:
+                    print(f"  - buurt: {w.titel} ({w.postcode or 'op naam'})")
                 continue
             treffers += 1
             if sleutel in staat["gemeld"]:
@@ -695,7 +742,7 @@ def ronde(cfg: dict, bronnen: list[dict], droog: bool) -> int:
     waarschuw_bij_stilte(staat, bronnen, tg)
     if not droog:
         bewaar_staat(staat)
-    print(f"\n{len(nieuw)} nieuw, {len(start)} uit bestaand aanbod.")
+    print(f"\n{len(nieuw)} nieuw, {len(start)} uit bestaand aanbod, {verkeerde_buurt} overgeslagen vanwege de buurt.")
     return 1 if fouten else 0
 
 

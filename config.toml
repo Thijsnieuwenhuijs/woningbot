@@ -14,6 +14,11 @@ min_m2 = 0               # bijvoorbeeld 50
 uitsluiten = ["55+", "55-plus", "65+", "65-plus", "senioren", "seniorenwoning",
               "parkeerplaats", "parkeergelegenheid", "garagebox", "bedrijfsruimte"]
 
+# Postcodegebieden die je niet wilt. 1020 t/m 1039 is Amsterdam-Noord, boven het IJ.
+# Staat er geen postcode in de advertentie, dan zoekt de bot de straat op in het adressenregister.
+niet_postcodes = [[1020, 1039]]
+niet_buurten = ["Amsterdam-Noord", "Amsterdam Noord", "Overhoeks", "Buiksloterham", "NDSM", "Nieuwendam", "Elzenhagen"]
+
 # Krijgen een ster in de melding: Centrum, Westerpark/Oud-West/De Baarsjes, Zuid/De Pijp, Oost.
 voorkeur_postcodes = [1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018,
                       1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058,

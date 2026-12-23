@@ -20,7 +20,7 @@
 naam = "MVA (Amsterdamse makelaars)"
 url = "https://mva.nl/locaties/huur/woningen/amsterdam"
 link = '/huur/woningen/[^/?]+$'
-ook = ["https://mva.nl/locaties/huur/woningen/amsterdam-centrum", "https://mva.nl/locaties/huur/woningen/amsterdam-west", "https://mva.nl/locaties/huur/woningen/amsterdam-zuid", "https://mva.nl/locaties/huur/woningen/amsterdam-oost", "https://mva.nl/locaties/huur/woningen/amsterdam-noord", "https://mva.nl/locaties/huur/woningen/amsterdam-nieuw-west"]
+ook = ["https://mva.nl/locaties/huur/woningen/amsterdam-centrum", "https://mva.nl/locaties/huur/woningen/amsterdam-west", "https://mva.nl/locaties/huur/woningen/amsterdam-zuid", "https://mva.nl/locaties/huur/woningen/amsterdam-oost", "https://mva.nl/locaties/huur/woningen/amsterdam-nieuw-west"]
 
 [[bron]]
 naam = "Vesteda"
