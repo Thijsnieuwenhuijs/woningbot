@@ -261,7 +261,7 @@ def zoek_postcode(titel: str, plaats: str, bekend: dict) -> int | None:
         return None
     if straat not in bekend:
         try:
-            r = requests.get(PDOK, params={"q": f"{straat} {plaats}", "fq": ["type:adres", f'woonplaatsnaam:"{plaats}"'],
+            r = requests.get(PDOK, params={"q": f"{straat} {plaats}", "fq": ["type:adres", f'woonplaatsnaam:"{plaats}"', "postcode:[* TO *]"],
                                            "fl": "straatnaam postcode", "rows": 25},
                              headers={"User-Agent": AGENT}, timeout=15)
             r.raise_for_status()
