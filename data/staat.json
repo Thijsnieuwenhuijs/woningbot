@@ -39,7 +39,7 @@
    "browser_geprobeerd": "2026-12-23",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "werkt"
+   "status": "fout: ConnectTimeout (timed out)"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -111,7 +111,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "werkt"
+   "status": "fout: ConnectionError (unreachable)"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -188,7 +188,7 @@
   "vb&t": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-23",
-   "status": "fout: ReadTimeout (timed out)"
+   "status": "werkt"
   }
  },
  "gemeld": {
@@ -198,6 +198,7 @@
   "https://codomo.eu/homes/nl/en/amsterdam/europahuis/james-wattstraat-77h9": "2026-12-23",
   "https://codomo.eu/homes/nl/en/amsterdam/twin-3/jan-van-zutphenstraat-261": "2026-12-23",
   "https://codomo.eu/homes/nl/en/amsterdam/twin-3/jan-van-zutphenstraat-331": "2026-12-23",
+  "https://codomo.eu/homes/nl/en/amsterdam/twin-3/jan-van-zutphenstraat-363": "2026-12-23",
   "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-779": "2026-12-23",
   "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-811": "2026-12-23",
   "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-857": "2026-12-23",
@@ -370,6 +371,46 @@
   "https://www.wonenbijbouwinvest.nl/huuraanbod/25074/woning-imogirituin-33": "2026-12-23",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/261/overhoeks-de-halve-maen": "2026-12-23",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/276/statendam": "2026-12-23"
+ },
+ "straten": {
+  "Aalsmeerweg": 1059,
+  "Ceramiquelaan": 1031,
+  "Churchill-laan": 1078,
+  "Cornelis Van Rijplantsoen": 1063,
+  "De Boelelaan": 1082,
+  "Eerste Atjehstraat": 1094,
+  "Elzenhagensingel": 1022,
+  "Gaasterlandstraat": 1079,
+  "Grasweg": 1031,
+  "Hammarbystraat": 1031,
+  "J.p. Kloosstraat": 1022,
+  "James Wattstraat": 1097,
+  "Jan van Zutphenstraat": 1069,
+  "Joan Muyskenweg": 1096,
+  "Kon. Wilhelminaplein": 0,
+  "Leidsekruisstraat": 1017,
+  "Leusdenhof": 1108,
+  "Loenermark": 1025,
+  "Maasstraat": 1078,
+  "Nassaukade": 1052,
+  "Nida Senffstraat": 1095,
+  "Olympiaplein": 1076,
+  "Osdorper Ban": 1068,
+  "Overhoeks De Halve Maen": 0,
+  "Overhoeksparklaan": 1031,
+  "Overschiestraat": 1062,
+  "Peelstraat": 1079,
+  "Rokin": 1012,
+  "Rosy Wertheimstraat": 1082,
+  "Schaarbeekstraat": 1066,
+  "Scheldestraat": 1078,
+  "Spaklerweg": 1096,
+  "Statendam": 0,
+  "Westerdok": 1013,
+  "Westerdoksdijk": 1013,
+  "Wibautstraat": 1091,
+  "Zeeburgerdijk": 1093,
+  "Zuiderzeepark": 1024
  },
  "vingerafdrukken": {
   "aalsmeerweg|2495": [
