@@ -1,5 +1,6 @@
 {
  "afgevallen": {
+  "https://househunting.nl/woningaanbod/da235b06-3f43-4129-9a91-3c1e99dc82d0-jan-van-galenstraat-amsterdam/": "2026-12-24",
   "https://mva.nl/huur/woningen/jan-evertsenstraat-38-3": "2026-12-24",
   "https://mva.nl/huur/woningen/van-spilbergenstraat-112-3": "2026-12-24",
   "https://mva.nl/huur/woningen/wiborgeiland-180": "2026-12-24"
@@ -220,7 +221,7 @@
   "afgesloten": false,
   "datum": "2026-12-24",
   "nieuw": 8,
-  "rondes": 5
+  "rondes": 6
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-24",
@@ -442,6 +443,7 @@
   "Imogirituin": 1019,
   "J.p. Kloosstraat": 1022,
   "James Wattstraat": 1097,
+  "Jan van Galenstraat": 1051,
   "Jan van Riebeekstraat": 1057,
   "Jan van Zutphenstraat": 1069,
   "Joan Muyskenweg": 1096,
@@ -1131,6 +1133,10 @@
   "janevertsenstraat|2150": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
+  ],
+  "janvangalenstraat|1164": [
+   "HouseHunting",
+   "2026-12-24"
   ],
   "janvanriebeekstraat|2500": [
    "Het Stadshuis",
