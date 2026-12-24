@@ -220,8 +220,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-24",
-  "nieuw": 8,
-  "rondes": 6
+  "nieuw": 9,
+  "rondes": 7
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-24",
@@ -234,7 +234,8 @@
   "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-779": "2026-12-24",
   "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-811": "2026-12-24",
   "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-857": "2026-12-24",
-  "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-923": "2026-12-23",
+  "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-915": "2026-12-24",
+  "https://codomo.eu/homes/nl/en/amsterdam/twin/jan-van-zutphenstraat-923": "2026-12-24",
   "https://codomo.eu/homes/nl/en/amsterdam/wfc-lofts/kon-wilhelminaplein-29-e13": "2026-12-24",
   "https://codomo.eu/homes/nl/en/amsterdam/wfc-lofts/kon-wilhelminaplein-29-k8": "2026-12-24",
   "https://expathousing.com/available-properties/tolstraat-1073-sb-amsterdam-2926/": "2026-12-24",
@@ -582,9 +583,17 @@
    "Rotsvast",
    "2026-12-23"
   ],
+  "=haarlemmerweg1052|2194": [
+   "Verhuurtbeter",
+   "2026-12-24"
+  ],
   "=haarlemmerweg1052|2294": [
    "Verhuurtbeter",
    "2026-12-23"
+  ],
+  "=haarlemmerweg1064|2159": [
+   "Verhuurtbeter",
+   "2026-12-24"
   ],
   "=haarlemmerweg1064|2259": [
    "Verhuurtbeter",
@@ -605,6 +614,10 @@
   "=haarlemmerweg1674|2172": [
    "Verhuurtbeter",
    "2026-12-23"
+  ],
+  "=haarlemmerweg678|2336": [
+   "Verhuurtbeter",
+   "2026-12-24"
   ],
   "=haarlemmerweg678|2436": [
    "Verhuurtbeter",
@@ -679,6 +692,14 @@
    "2026-12-24"
   ],
   "=janvanzutphenstraat857|2122": [
+   "Holland2Stay (Codomo)",
+   "2026-12-24"
+  ],
+  "=janvanzutphenstraat915|2053": [
+   "Holland2Stay (Codomo)",
+   "2026-12-24"
+  ],
+  "=janvanzutphenstraat923|2053": [
    "Holland2Stay (Codomo)",
    "2026-12-24"
   ],
@@ -1062,9 +1083,17 @@
    "Grand Relocation",
    "2026-12-23"
   ],
+  "haarlemmerweg|2159": [
+   "Verhuurtbeter",
+   "2026-12-24"
+  ],
   "haarlemmerweg|2172": [
    "Verhuurtbeter",
    "2026-12-23"
+  ],
+  "haarlemmerweg|2194": [
+   "Verhuurtbeter",
+   "2026-12-24"
   ],
   "haarlemmerweg|2259": [
    "Verhuurtbeter",
@@ -1077,6 +1106,10 @@
   "haarlemmerweg|2294": [
    "Verhuurtbeter",
    "2026-12-23"
+  ],
+  "haarlemmerweg|2336": [
+   "Verhuurtbeter",
+   "2026-12-24"
   ],
   "haarlemmerweg|2353": [
    "Verhuurtbeter",
