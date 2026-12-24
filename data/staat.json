@@ -213,15 +213,15 @@
   },
   "vb&t": {
    "gestart": "2026-12-23",
-   "laatst_ok": "2026-12-23",
-   "status": "fout: ReadTimeout (timed out)"
+   "laatst_ok": "2026-12-24",
+   "status": "werkt"
   }
  },
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-24",
-  "nieuw": 9,
-  "rondes": 8
+  "nieuw": 11,
+  "rondes": 9
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-24",
@@ -324,6 +324,7 @@
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/termini-369-1025xm-amsterdam": "2026-12-23",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/termini-397-1025xm-amsterdam": "2026-12-23",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/van-spilbergenstraat-8-1-1057rg-amsterdam": "2026-12-24",
+  "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/woestduinstraat-44-h-1058tg-amsterdam": "2026-12-24",
   "https://mva.nl/huur/woningen/admiraal-de-ruijterweg-448-2": "2026-12-24",
   "https://mva.nl/huur/woningen/albatrospad-118": "2026-12-23",
   "https://mva.nl/huur/woningen/ariana-nozemanstraat-96": "2026-12-24",
@@ -360,15 +361,16 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-23",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3l2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3m2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hammarbystraat-274": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-23",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-24",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-24",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-23",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-68a": "2026-12-23",
   "https://viadaan.nl/aanbod/aalsmeerweg-amsterdam-h101331860": "2026-12-24",
   "https://www.123wonen.nl/huur/amsterdam/flat+galerij-portiek/nida+senffstraat-3645-14": "2026-12-24",
@@ -395,7 +397,7 @@
   "https://www.housingexperts.nl/woning/amsterdam-elstarstraat-H101381413": "2026-12-23",
   "https://www.ramonmossel.nl/woning/eerste-atjehstraat-172-2-amsterdam/": "2026-12-24",
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2026-12-24",
-  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-23",
+  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-24",
   "https://www.rotsvast.nl/huren/gerard-doustraat-amsterdam-h102601318/": "2026-12-24",
   "https://www.thuysmakelaardij.nl/nl/woningaanbod/woning/amsterdam/wilhelminastraat-42-1/6b068d30b5a086f16403be9d": "2026-12-24",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1052/013426/": "2026-12-24",
@@ -522,6 +524,10 @@
   "=bolestein2821081ec|2275": [
    "LIV Residential",
    "2026-12-23"
+  ],
+  "=burmandwarsstraath102601323|2350": [
+   "Rotsvast",
+   "2026-12-24"
   ],
   "=carnapstraat20|2455": [
    "MVA (Amsterdamse makelaars)",
@@ -815,6 +821,10 @@
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
   ],
+  "=wibautstraat64w|1952": [
+   "vb&t",
+   "2026-12-24"
+  ],
   "=wiborgeiland180|2150": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-24"
@@ -825,6 +835,10 @@
   ],
   "=willemschoutenstraat471|2500": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-24"
+  ],
+  "=woestduinstraat44h1058tg|2500": [
+   "LIV Residential",
    "2026-12-24"
   ],
   "aalsmeerweg|2495": [
@@ -1363,6 +1377,10 @@
    "vb&t",
    "2026-12-23"
   ],
+  "wibautstraat|1952": [
+   "vb&t",
+   "2026-12-24"
+  ],
   "wibautstraat|2400": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -1377,6 +1395,10 @@
   ],
   "willemschoutenstraat|2500": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-24"
+  ],
+  "woestduinstraat|2500": [
+   "LIV Residential",
    "2026-12-24"
   ],
   "zeeburgerdijk|2450": [
