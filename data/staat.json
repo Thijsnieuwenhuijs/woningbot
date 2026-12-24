@@ -218,10 +218,10 @@
   }
  },
  "dag": {
-  "afgesloten": false,
+  "afgesloten": true,
   "datum": "2026-12-24",
   "nieuw": 11,
-  "rondes": 10
+  "rondes": 11
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-24",
@@ -360,7 +360,7 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-561": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2026-12-23",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3l2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3m2": "2026-12-23",
@@ -368,10 +368,10 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-24",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-23",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-24",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2026-12-24",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-68a": "2026-12-23",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-68a": "2026-12-24",
   "https://viadaan.nl/aanbod/aalsmeerweg-amsterdam-h101331860": "2026-12-24",
   "https://www.123wonen.nl/huur/amsterdam/flat+galerij-portiek/nida+senffstraat-3645-14": "2026-12-24",
   "https://www.123wonen.nl/huur/amsterdam/hoekwoning/schaarbeekstraat-3639-14": "2026-12-24",
@@ -579,6 +579,10 @@
   ],
   "=feikedeboerlaan58|2400": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-24"
+  ],
+  "=gaasterlandstraat116|2438": [
+   "vb&t",
    "2026-12-24"
   ],
   "=gaasterlandstraat182|2438": [
@@ -789,6 +793,10 @@
    "De Alliantie vrije sector",
    "2026-12-23"
   ],
+  "=spaklerweg12c159|1516": [
+   "vb&t",
+   "2026-12-24"
+  ],
   "=utrechtsestraat801|2300": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -817,11 +825,19 @@
    "Vesteda",
    "2026-12-23"
   ],
+  "=westerdoksdijk269d|2000": [
+   "vb&t",
+   "2026-12-24"
+  ],
   "=wibautstraat180f|2400": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
   ],
   "=wibautstraat64w|1952": [
+   "vb&t",
+   "2026-12-24"
+  ],
+  "=wibautstraat68a|1926": [
    "vb&t",
    "2026-12-24"
   ],
