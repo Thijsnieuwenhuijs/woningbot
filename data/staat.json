@@ -220,7 +220,7 @@
   "afgesloten": false,
   "datum": "2026-12-24",
   "nieuw": 7,
-  "rondes": 1
+  "rondes": 2
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-24",
@@ -419,7 +419,7 @@
   "https://www.vesteda.com/nl/huurwoningen-amsterdam/westerdoksdijk/westerdok-266-amsterdam-38135": "2026-12-24",
   "https://www.vesteda.com/nl/huurwoningen-amsterdam/westerdoksdijk/westerdok-78-amsterdam-38059": "2026-12-24",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/20371/woning-tt-vasumweg-32-d6": "2026-12-23",
-  "https://www.wonenbijbouwinvest.nl/huuraanbod/25074/woning-imogirituin-33": "2026-12-23",
+  "https://www.wonenbijbouwinvest.nl/huuraanbod/25074/woning-imogirituin-33": "2026-12-24",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/261/overhoeks-de-halve-maen": "2026-12-23",
   "https://www.wonenbijbouwinvest.nl/huuraanbod/276/statendam": "2026-12-23"
  },
@@ -438,6 +438,7 @@
   "Hammarbystraat": 1031,
   "Hart Nibbrigstraat": 1061,
   "Hiraistraat": 1101,
+  "Imogirituin": 1019,
   "J.p. Kloosstraat": 1022,
   "James Wattstraat": 1097,
   "Jan van Riebeekstraat": 1057,
@@ -632,6 +633,10 @@
   "=ijburglaan711|2200": [
    "LIV Residential",
    "2026-12-23"
+  ],
+  "=imogirituin33|2091": [
+   "Bouwinvest",
+   "2026-12-24"
   ],
   "=insulindeweg10511094pg|2500": [
    "LIV Residential",
@@ -1096,6 +1101,10 @@
   "ijburglaan|2300": [
    "LIV Residential",
    "2026-12-23"
+  ],
+  "imogirituin|2091": [
+   "Bouwinvest",
+   "2026-12-24"
   ],
   "insulindeweg|2500": [
    "LIV Residential",
