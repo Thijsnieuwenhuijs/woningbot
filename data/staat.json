@@ -219,8 +219,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-24",
-  "nieuw": 7,
-  "rondes": 4
+  "nieuw": 8,
+  "rondes": 5
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-24",
@@ -353,6 +353,7 @@
   "https://mva.nl/huur/woningen/wibautstraat-180-f": "2026-12-23",
   "https://mva.nl/huur/woningen/wilhelminastraat-42-1": "2026-12-24",
   "https://mva.nl/huur/woningen/willem-schoutenstraat-47-1": "2026-12-24",
+  "https://roofz.eu/huur/woningen/panamalaan-259": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-561": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
@@ -466,6 +467,7 @@
   "Singel": 1012,
   "Spaklerweg": 1096,
   "Statendam": 0,
+  "Tt. Vasumweg": 1033,
   "Westerdok": 1013,
   "Westerdoksdijk": 1013,
   "Wibautstraat": 1091,
@@ -736,6 +738,10 @@
   ],
   "=overschiestraat170c1|2325": [
    "Holland2Stay (Codomo)",
+   "2026-12-24"
+  ],
+  "=panamalaan259|1354": [
+   "ROOFZ",
    "2026-12-24"
   ],
   "=peelstraat155|2230": [
@@ -1229,6 +1235,10 @@
   "overschiestraat|2325": [
    "Holland2Stay (Codomo)",
    "2026-12-23"
+  ],
+  "panamalaan|1354": [
+   "ROOFZ",
+   "2026-12-24"
   ],
   "peelstraat|2230": [
    "Vesteda",
