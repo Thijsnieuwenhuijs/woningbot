@@ -54,7 +54,7 @@
    "browser_geprobeerd": "2026-12-25",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-25",
-   "status": "werkt"
+   "status": "fout: ConnectTimeout (timed out)"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -131,7 +131,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-25",
-   "status": "werkt"
+   "status": "fout: ConnectionError (unreachable)"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -222,8 +222,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-25",
-  "nieuw": 3,
-  "rondes": 7
+  "nieuw": 6,
+  "rondes": 8
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-25",
@@ -288,7 +288,9 @@
   "https://ikwilhuren.nu/object/amsterdam-1057nl-88-staalmeesterslaan-425bb0737d2096d3ab6497ab3d4f3b1d/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1061mb-61-rinus-michelslaan-81e1a8d80bf68bbddc5821cb0dda1db1/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1062ks-430-koningin-wilhelminaplein-df1fa85cfc8fff1fe5121b47de97421e/": "2026-12-25",
+  "https://ikwilhuren.nu/object/amsterdam-1066hp-46-oostakkerstraat-367a6a29ea0dee33fc50ad635c93a10b/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1066ne-206-hamontstraat-4e65f38b302eef8e36f496d020b4e4b9/": "2026-12-25",
+  "https://ikwilhuren.nu/object/amsterdam-1067cp-382-dr-h-colijnstraat-f4a0996be2c7aefc8dc44c6ef82ecbe3/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1076ck-175-stadionplein-378752472660115cc7a34cbd9d477758/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1076dm-66-hestiastraat-eef20513d65f16054c78ccbabf156cf8/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1076dp-85-afroditekade-914f9c2ac7076671f2d8ffa87d3dfc26/": "2026-12-25",
@@ -305,6 +307,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1086va-845-haringbuisdijk-abd8fde290f35804c4aaf53d61243d5c/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1086va-909-haringbuisdijk-dafce730e10cd59484b49103f93c84c4/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1095mp-206-eef-kamerbeekstraat-c6b96456c6f8cad17c9807f8a77f3df7/": "2026-12-25",
+  "https://ikwilhuren.nu/object/amsterdam-1095pg-365-olga-de-haasstraat-d0bedbbfd906d2e01b01e3f11f7d0816/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1095pg-445-olga-de-haasstraat-38b846f94a4f0d719f7ad6928ad2fece/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1096ds-274-solitudolaan-91b00991ebabf560c2025138fc55a44e/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1096dt-35-lindenhoeveweg-51ab2ab3568636f630c252c266dfd879/": "2026-12-25",
@@ -566,6 +569,10 @@
   "=djambistraat1h|2450": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
+  ],
+  "=drhcolijnstraat382|1845": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-25"
   ],
   "=eefkamerbeekstraat206|1369": [
    "MVGM (ikwilhuren.nu)",
@@ -831,6 +838,10 @@
    "MVA (Amsterdamse makelaars)",
    "2026-12-24"
   ],
+  "=olgadehaasstraat365|1294": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-25"
+  ],
   "=olgadehaasstraat445|1321": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-25"
@@ -838,6 +849,10 @@
   "=olympiaplein1523|2415": [
    "Vesteda",
    "2026-12-23"
+  ],
+  "=oostakkerstraat46|1846": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-25"
   ],
   "=overschiestraat170b42|1990": [
    "Holland2Stay (Codomo)",
@@ -1039,6 +1054,10 @@
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
   ],
+  "appartementdrhcolijnstraat|1845": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-25"
+  ],
   "appartementeosstraat|2380": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
@@ -1092,6 +1111,10 @@
    "2026-12-23"
   ],
   "appartementmolenwerfppl|1950": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-25"
+  ],
+  "appartementolgadehaasstraat|1294": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-25"
   ],
@@ -1262,6 +1285,10 @@
   "eengezinswoningkoninginwilhelminaplein|1845": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
+  ],
+  "eengezinswoningoostakkerstraat|1846": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-25"
   ],
   "eersteatjehstraat|2450": [
    "MVA (Amsterdamse makelaars)",
