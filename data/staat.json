@@ -75,7 +75,7 @@
   "Het Stadshuis": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-25",
-   "status": "fout: ReadTimeout (timed out)"
+   "status": "werkt"
   },
   "Holland2Stay": {
    "browser_geprobeerd": "2026-12-23",
@@ -215,15 +215,15 @@
   },
   "vb&t": {
    "gestart": "2026-12-23",
-   "laatst_ok": "2026-12-24",
-   "status": "fout: ReadTimeout (timed out)"
+   "laatst_ok": "2026-12-25",
+   "status": "werkt"
   }
  },
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-25",
   "nieuw": 1,
-  "rondes": 3
+  "rondes": 4
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-25",
@@ -374,7 +374,7 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-24",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-24",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2026-12-24",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2026-12-25",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-68a": "2026-12-24",
   "https://viadaan.nl/aanbod/aalsmeerweg-amsterdam-h101331860": "2026-12-25",
   "https://www.123wonen.nl/huur/amsterdam/flat+galerij-portiek/nida+senffstraat-3645-14": "2026-12-25",
