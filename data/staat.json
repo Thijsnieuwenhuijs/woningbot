@@ -54,7 +54,7 @@
    "browser_geprobeerd": "2026-12-25",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-25",
-   "status": "fout: ConnectTimeout (timed out)"
+   "status": "werkt"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -131,7 +131,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-25",
-   "status": "fout: ConnectionError (unreachable)"
+   "status": "werkt"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -223,7 +223,7 @@
   "afgesloten": false,
   "datum": "2026-12-25",
   "nieuw": 6,
-  "rondes": 8
+  "rondes": 9
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-25",
