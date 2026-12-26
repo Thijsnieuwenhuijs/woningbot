@@ -7,7 +7,8 @@
   "https://mva.nl/huur/woningen/van-spilbergenstraat-112-3": "2026-12-24",
   "https://mva.nl/huur/woningen/visseringstraat-67": "2026-12-25",
   "https://mva.nl/huur/woningen/wiborgeiland-180": "2026-12-26",
-  "https://mva.nl/huur/woningen/wilhelminastraat-40-3": "2026-12-25"
+  "https://mva.nl/huur/woningen/wilhelminastraat-40-3": "2026-12-25",
+  "https://www.rotsvast.nl/huren/haarlemmer-houttuinen-amsterdam-h102601295/": "2026-12-26"
  },
  "bronnen": {
   "'t Huys Makelaardij": {
@@ -19,7 +20,7 @@
   "123Wonen": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-26",
-   "status": "fout: ReadTimeout (timed out)"
+   "status": "werkt"
   },
   "Amsterdam Housing": {
    "browser": true,
@@ -55,7 +56,7 @@
    "browser_geprobeerd": "2026-12-25",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-26",
-   "status": "fout: ConnectTimeout (timed out)"
+   "status": "werkt"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -132,7 +133,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-26",
-   "status": "fout: ConnectionError (unreachable)"
+   "status": "werkt"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -223,8 +224,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-26",
-  "nieuw": 3,
-  "rondes": 2
+  "nieuw": 4,
+  "rondes": 3
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-26",
@@ -247,7 +248,7 @@
   "https://househunting.nl/woningaanbod/7bf24867-2d03-48d0-9c6e-d8bfc970c2f2-leusdenhof-amsterdam/": "2026-12-26",
   "https://househunting.nl/woningaanbod/b9bfe60f-e74d-4b0a-9348-0d499f57440a-rosy-wertheimstraat-amsterdam/": "2026-12-26",
   "https://ik-zoek.de-alliantie.nl/huren/amsterdam/scheldestraat-78-2": "2026-12-24",
-  "https://ikwilhuren.nu/object/amsterdam-1014bg-10-c8-molenwerf-ppl-98-844cb313acf4cd502d6c533b36e49d76/": "2026-12-25",
+  "https://ikwilhuren.nu/object/amsterdam-1014bg-10-c8-molenwerf-ppl-98-844cb313acf4cd502d6c533b36e49d76/": "2026-12-26",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-b3-plantage-middenlaan-c0ae4d5da0c47d9330b9c5c7c39d4734/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-b4-plantage-middenlaan-6b0ba768ac0440109391eaeef40d2ba0/": "2026-12-25",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-c15-plantage-middenlaan-3ba5f147652da38699f85468947c078d/": "2026-12-25",
@@ -374,13 +375,13 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2026-12-26",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-25",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-26",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3l2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3m2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hammarbystraat-274": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-25",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-25",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-25",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-26",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-26",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-26",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-26",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-26",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2026-12-26",
@@ -412,6 +413,7 @@
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2026-12-26",
   "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-26",
   "https://www.rotsvast.nl/huren/gerard-doustraat-amsterdam-h102601318/": "2026-12-26",
+  "https://www.rotsvast.nl/huren/wolbrantskerkweg-amsterdam-h102601082/": "2026-12-26",
   "https://www.thuysmakelaardij.nl/nl/woningaanbod/woning/amsterdam/wilhelminastraat-42-1/6b068d30b5a086f16403be9d": "2026-12-26",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1052/013426/": "2026-12-26",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1064/013432/": "2026-12-26",
@@ -453,6 +455,7 @@
   "Gaasterlandstraat": 1079,
   "Gerard Doustraat Amsterdam H102601318": 1072,
   "Grasweg": 1031,
+  "Haarlemmer Houttuinen Amsterdam H102601295": 1013,
   "Hammarbystraat": 1031,
   "Hart Nibbrigstraat": 1061,
   "Hiraistraat": 1101,
@@ -490,6 +493,7 @@
   "Westerdoksdijk": 1013,
   "Wibautstraat": 1091,
   "Wilhelminastraat": 1054,
+  "Wolbrantskerkweg Amsterdam H102601082": 1069,
   "Zeeburgerdijk": 1093,
   "Zuiderzeepark": 1024
  },
@@ -632,6 +636,10 @@
   ],
   "=guldenkruis16|2250": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-26"
+  ],
+  "=haarlemmerhouttuinenh102601295|2500": [
+   "Rotsvast",
    "2026-12-26"
   ],
   "=haarlemmerweg1052|2194": [
@@ -1062,6 +1070,10 @@
    "LIV Residential",
    "2026-12-24"
   ],
+  "=wolbrantskerkwegh102601082|2250": [
+   "Rotsvast",
+   "2026-12-26"
+  ],
   "aalsmeerweg|2495": [
    "ViaDaan",
    "2026-12-23"
@@ -1348,6 +1360,10 @@
   ],
   "guldenkruis|2250": [
    "MVA (Amsterdamse makelaars)",
+   "2026-12-26"
+  ],
+  "haarlemmerhouttuinenh|2500": [
+   "Rotsvast",
    "2026-12-26"
   ],
   "haarlemmermeerstraat|2500": [
@@ -1669,6 +1685,10 @@
   "woestduinstraat|2500": [
    "LIV Residential",
    "2026-12-24"
+  ],
+  "wolbrantskerkwegh|2250": [
+   "Rotsvast",
+   "2026-12-26"
   ],
   "zeeburgerdijk|2450": [
    "Amsterdam Housing",
