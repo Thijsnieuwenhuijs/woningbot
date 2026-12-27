@@ -11,7 +11,7 @@
   "https://mva.nl/huur/woningen/wiborgeiland-180": "2026-12-27",
   "https://mva.nl/huur/woningen/wilhelminastraat-40-3": "2026-12-27",
   "https://roofz.eu/huur/woningen/jan-van-galenstraat-588": "2026-12-27",
-  "https://www.rotsvast.nl/huren/haarlemmer-houttuinen-amsterdam-h102601295/": "2026-12-26"
+  "https://www.rotsvast.nl/huren/haarlemmer-houttuinen-amsterdam-h102601295/": "2026-12-27"
  },
  "bronnen": {
   "'t Huys Makelaardij": {
@@ -228,8 +228,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-27",
-  "nieuw": 3,
-  "rondes": 8
+  "nieuw": 5,
+  "rondes": 9
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-27",
@@ -417,9 +417,11 @@
   "https://www.housingexperts.nl/woning/amsterdam-elstarstraat-H101381413": "2026-12-23",
   "https://www.ramonmossel.nl/woning/eerste-atjehstraat-172-2-amsterdam/": "2026-12-27",
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2026-12-27",
+  "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601310/": "2026-12-27",
+  "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601320/": "2026-12-27",
   "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-27",
   "https://www.rotsvast.nl/huren/gerard-doustraat-amsterdam-h102601318/": "2026-12-27",
-  "https://www.rotsvast.nl/huren/wolbrantskerkweg-amsterdam-h102601082/": "2026-12-26",
+  "https://www.rotsvast.nl/huren/wolbrantskerkweg-amsterdam-h102601082/": "2026-12-27",
   "https://www.thuysmakelaardij.nl/nl/woningaanbod/woning/amsterdam/wilhelminastraat-42-1/6b068d30b5a086f16403be9d": "2026-12-27",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1020/013410/": "2026-12-27",
   "https://www.verhuurtbeter.nl/appartement-te-huur/Amsterdam/Haarlemmerweg-1052/013426/": "2026-12-27",
@@ -452,6 +454,8 @@
  },
  "straten": {
   "Aalsmeerweg": 1059,
+  "Ariana Nozemanstraat Amsterdam H102601310": 1065,
+  "Ariana Nozemanstraat Amsterdam H102601320": 1065,
   "Burmandwarsstraat Amsterdam H102601323": 1091,
   "Ceramiquelaan": 1031,
   "Churchill-laan": 1078,
@@ -521,6 +525,14 @@
   "=ariananozemanstraat96|2400": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-24"
+  ],
+  "=ariananozemanstraath102601310|2400": [
+   "Rotsvast",
+   "2026-12-27"
+  ],
+  "=ariananozemanstraath102601320|2400": [
+   "Rotsvast",
+   "2026-12-27"
   ],
   "=augustallebplein1071062ab|2000": [
    "LIV Residential",
@@ -1273,6 +1285,10 @@
   "appartementwielingenstraat|2500": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
+  ],
+  "ariananozemanstraath|2400": [
+   "Rotsvast",
+   "2026-12-27"
   ],
   "ariananozemanstraat|2400": [
    "MVA (Amsterdamse makelaars)",
