@@ -83,7 +83,7 @@
   "Het Stadshuis": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-28",
-   "status": "fout: ReadTimeout (timed out)"
+   "status": "werkt"
   },
   "Holland2Stay": {
    "browser_geprobeerd": "2026-12-23",
@@ -232,8 +232,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-28",
-  "nieuw": 8,
-  "rondes": 8
+  "nieuw": 9,
+  "rondes": 9
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-28",
@@ -328,6 +328,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1096gk-14-welnapad-ae3e4a709808ea67dc85e7b695c3430a/": "2026-12-28",
   "https://ikwilhuren.nu/object/amsterdam-1096gk-36-welnapad-056f0332ccc0e28fd13b72b1963602ad/": "2026-12-28",
   "https://ikwilhuren.nu/object/amsterdam-1098xa-395-carolina-macgillavrylaan-afd57f09fb87de032916bf1f6f2a1cfd/": "2026-12-28",
+  "https://interhouse.nl/vastgoed/huur/amsterdam/appartement/professor-j-h-gunningstraat/": "2026-12-28",
   "https://jlgrealestate.com/woningen/huur/amsterdam/hudsonstraat-97h/": "2026-12-24",
   "https://jlgrealestate.com/woningen/huur/amsterdam/wibautstraat-180f/": "2026-12-28",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/august-allebeplein-107-1062ab-amsterdam": "2026-12-28",
@@ -504,6 +505,7 @@
   "Overhoeksparklaan": 1031,
   "Overschiestraat": 1062,
   "Peelstraat": 1079,
+  "Professor J.H. Gunningstraat": 1068,
   "Rokin": 1012,
   "Rosy Wertheimstraat": 1082,
   "Schaarbeekstraat": 1066,
@@ -1330,6 +1332,10 @@
   "appartementsumatrakade|1604": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
+  ],
+  "appartementtehuurprofessorjhgunningstraat|2450": [
+   "Interhouse",
+   "2026-12-28"
   ],
   "appartementvolkerakstraat|2400": [
    "MVGM (ikwilhuren.nu)",
