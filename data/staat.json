@@ -77,7 +77,7 @@
    "browser_geprobeerd": "2026-12-28",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-28",
-   "status": "leeg"
+   "status": "werkt"
   },
   "Het Stadshuis": {
    "gestart": "2026-12-23",
@@ -231,7 +231,7 @@
   "afgesloten": false,
   "datum": "2026-12-28",
   "nieuw": 2,
-  "rondes": 3
+  "rondes": 4
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-28",
