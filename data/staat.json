@@ -3,12 +3,12 @@
   "https://househunting.nl/woningaanbod/da235b06-3f43-4129-9a91-3c1e99dc82d0-jan-van-galenstraat-amsterdam/": "2026-12-29",
   "https://ikwilhuren.nu/object/amsterdam-1019wn-116-r-j-h-fortuynplein-02a2ddfd15babe3b11d99995bc211e95/": "2026-12-28",
   "https://mva.nl/huur/woningen/eerste-oosterparkstraat-86-m": "2026-12-26",
-  "https://mva.nl/huur/woningen/faas-wilkesstraat-409": "2026-12-28",
-  "https://mva.nl/huur/woningen/jan-evertsenstraat-38-3": "2026-12-28",
+  "https://mva.nl/huur/woningen/faas-wilkesstraat-409": "2026-12-29",
+  "https://mva.nl/huur/woningen/jan-evertsenstraat-38-3": "2026-12-29",
   "https://mva.nl/huur/woningen/piet-gijzenbrugstraat-11-h": "2026-12-28",
   "https://mva.nl/huur/woningen/rapenburg-31-c": "2026-12-27",
-  "https://mva.nl/huur/woningen/van-spilbergenstraat-112-3": "2026-12-24",
-  "https://mva.nl/huur/woningen/visseringstraat-67": "2026-12-28",
+  "https://mva.nl/huur/woningen/van-spilbergenstraat-112-3": "2026-12-29",
+  "https://mva.nl/huur/woningen/visseringstraat-67": "2026-12-29",
   "https://mva.nl/huur/woningen/wiborgeiland-180": "2026-12-27",
   "https://mva.nl/huur/woningen/wilhelminastraat-40-3": "2026-12-27",
   "https://roofz.eu/huur/woningen/jan-van-galenstraat-514": "2026-12-28",
@@ -61,8 +61,8 @@
   "Eefje Voogd": {
    "browser_geprobeerd": "2026-12-28",
    "gestart": "2026-12-23",
-   "laatst_ok": "2026-12-28",
-   "status": "fout: ConnectTimeout (timed out)"
+   "laatst_ok": "2026-12-29",
+   "status": "werkt"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -139,8 +139,8 @@
   },
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
-   "laatst_ok": "2026-12-28",
-   "status": "fout: ConnectionError (unreachable)"
+   "laatst_ok": "2026-12-29",
+   "status": "werkt"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -232,8 +232,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-29",
-  "nieuw": 0,
-  "rondes": 1
+  "nieuw": 3,
+  "rondes": 2
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-29",
@@ -349,48 +349,50 @@
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/termini-397-1025xm-amsterdam": "2026-12-23",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/van-spilbergenstraat-8-1-1057rg-amsterdam": "2026-12-29",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/woestduinstraat-44-h-1058tg-amsterdam": "2026-12-29",
+  "https://mva.nl/huur/woningen/aalsmeerweg-26-1": "2026-12-29",
   "https://mva.nl/huur/woningen/admiraal-de-ruijterweg-448-2": "2026-12-28",
   "https://mva.nl/huur/woningen/albatrospad-118": "2026-12-23",
   "https://mva.nl/huur/woningen/amsteldijk-102-c": "2026-12-27",
-  "https://mva.nl/huur/woningen/ariana-nozemanstraat-96": "2026-12-28",
-  "https://mva.nl/huur/woningen/baron-ga-tindalstraat-86": "2026-12-28",
+  "https://mva.nl/huur/woningen/ariana-nozemanstraat-96": "2026-12-29",
+  "https://mva.nl/huur/woningen/baron-ga-tindalstraat-86": "2026-12-29",
   "https://mva.nl/huur/woningen/beemsterstraat-320": "2026-12-23",
   "https://mva.nl/huur/woningen/belgieplein-83": "2026-12-23",
   "https://mva.nl/huur/woningen/bilderdijkstraat-128-1": "2026-12-23",
   "https://mva.nl/huur/woningen/burgemeester-hogguerstraat-321": "2026-12-23",
-  "https://mva.nl/huur/woningen/carnapstraat-20": "2026-12-28",
-  "https://mva.nl/huur/woningen/carnapstraat-52-a": "2026-12-28",
-  "https://mva.nl/huur/woningen/carnapstraat-66-a": "2026-12-28",
-  "https://mva.nl/huur/woningen/daniel-goedkoopstraat-17": "2026-12-28",
-  "https://mva.nl/huur/woningen/djambistraat-1-h": "2026-12-28",
+  "https://mva.nl/huur/woningen/carnapstraat-20": "2026-12-29",
+  "https://mva.nl/huur/woningen/carnapstraat-52-a": "2026-12-29",
+  "https://mva.nl/huur/woningen/carnapstraat-66-a": "2026-12-29",
+  "https://mva.nl/huur/woningen/daniel-goedkoopstraat-17": "2026-12-29",
+  "https://mva.nl/huur/woningen/djambistraat-1-h": "2026-12-29",
   "https://mva.nl/huur/woningen/eerste-atjehstraat-172-2": "2026-12-28",
-  "https://mva.nl/huur/woningen/eerste-oosterparkstraat-84-c": "2026-12-28",
+  "https://mva.nl/huur/woningen/eerste-oosterparkstraat-84-c": "2026-12-29",
   "https://mva.nl/huur/woningen/eerste-oosterparkstraat-86-r": "2026-12-28",
   "https://mva.nl/huur/woningen/esmoreitstraat-51-1": "2026-12-28",
   "https://mva.nl/huur/woningen/feike-de-boerlaan-58": "2026-12-28",
   "https://mva.nl/huur/woningen/gulden-kruis-16": "2026-12-28",
   "https://mva.nl/huur/woningen/hudsonstraat-97-h": "2026-12-25",
-  "https://mva.nl/huur/woningen/jacob-van-lennepkade-64-h": "2026-12-28",
-  "https://mva.nl/huur/woningen/jan-evertsenstraat-107-2": "2026-12-28",
+  "https://mva.nl/huur/woningen/jacob-van-lennepkade-64-h": "2026-12-29",
+  "https://mva.nl/huur/woningen/jan-evertsenstraat-107-2": "2026-12-29",
   "https://mva.nl/huur/woningen/jh-hisgenpad-872": "2026-12-23",
   "https://mva.nl/huur/woningen/kanaalstraat-152-h": "2026-12-23",
   "https://mva.nl/huur/woningen/leimuidenstraat-43-1": "2026-12-24",
-  "https://mva.nl/huur/woningen/meerluchtlaan-62": "2026-12-28",
-  "https://mva.nl/huur/woningen/naritaweg-199-b": "2026-12-28",
+  "https://mva.nl/huur/woningen/meerluchtlaan-62": "2026-12-29",
+  "https://mva.nl/huur/woningen/naritaweg-199-b": "2026-12-29",
   "https://mva.nl/huur/woningen/nicolaas-ruychaverstraat-88": "2026-12-28",
   "https://mva.nl/huur/woningen/utrechtsestraat-80-1": "2026-12-23",
   "https://mva.nl/huur/woningen/van-ostadestraat-210-2": "2026-12-28",
   "https://mva.nl/huur/woningen/van-spilbergenstraat-128-h": "2026-12-28",
+  "https://mva.nl/huur/woningen/van-spilbergenstraat-132-3": "2026-12-29",
   "https://mva.nl/huur/woningen/van-spilbergenstraat-146-1": "2026-12-26",
   "https://mva.nl/huur/woningen/von-zesenstraat-224": "2026-12-28",
-  "https://mva.nl/huur/woningen/wibautstraat-180-f": "2026-12-25",
+  "https://mva.nl/huur/woningen/wibautstraat-180-f": "2026-12-29",
   "https://mva.nl/huur/woningen/wilhelminastraat-42-1": "2026-12-24",
   "https://mva.nl/huur/woningen/willem-schoutenstraat-47-1": "2026-12-28",
   "https://roofz.eu/huur/woningen/panamalaan-259": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-561": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2026-12-28",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-28",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3l2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3m2": "2026-12-23",
@@ -398,8 +400,8 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-28",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-28",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-28",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-28",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-28",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-29",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-68a": "2026-12-28",
   "https://viadaan.nl/aanbod/aalsmeerweg-amsterdam-h101331860": "2026-12-28",
@@ -413,7 +415,7 @@
   "https://www.amsterdamhousing.com/en/amsterdam/singel/6b2be7dfb3071b00079e59dc": "2026-12-29",
   "https://www.amsterdamhousing.com/en/amsterdam/zeeburgerdijk/6b1c15d8db65d00007b959b7": "2026-12-29",
   "https://www.amsterdamhousing.com/en/amsterdam/zuiderzeepark/6b1e8096db65d000072d54d8": "2026-12-23",
-  "https://www.eefjevoogd.nl/en/houses/meerluchtlaan-62/": "2026-12-28",
+  "https://www.eefjevoogd.nl/en/houses/meerluchtlaan-62/": "2026-12-29",
   "https://www.grandrelocation.nl/woning/amsterdam-bijlmerplein-H104975048954": "2026-12-29",
   "https://www.grandrelocation.nl/woning/amsterdam-borssenburgstraat-H104975048955": "2026-12-28",
   "https://www.grandrelocation.nl/woning/amsterdam-delflandplein-H104975048106": "2026-12-29",
@@ -426,6 +428,7 @@
   "https://www.grandrelocation.nl/woning/amsterdam-van-ostadestraat-H104975000861": "2026-12-24",
   "https://www.housingexperts.nl/woning/amsterdam-eemsstraat-H101381412": "2026-12-24",
   "https://www.housingexperts.nl/woning/amsterdam-elstarstraat-H101381413": "2026-12-23",
+  "https://www.koopsmakelaardij.nl/appartement-te-huur/amstelveen/julius-pergerstraat/11119691.html": "2026-12-29",
   "https://www.ramonmossel.nl/woning/eerste-atjehstraat-172-2-amsterdam/": "2026-12-29",
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2026-12-29",
   "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601310/": "2026-12-29",
@@ -490,6 +493,7 @@
   "Jan van Riebeekstraat": 1057,
   "Jan van Zutphenstraat": 1069,
   "Joan Muyskenweg": 1096,
+  "Julius Pergerstraat": 1087,
   "Kon. Wilhelminaplein": 0,
   "Kraanspoor": 1033,
   "Leidsekruisstraat": 1017,
@@ -525,6 +529,10 @@
   "mt. Lincolnweg": 1033
  },
  "vingerafdrukken": {
+  "=aalsmeerweg261|2500": [
+   "MVA (Amsterdamse makelaars)",
+   "2026-12-29"
+  ],
   "=admiraalderuijterweg4482|2400": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -1085,6 +1093,10 @@
    "MVA (Amsterdamse makelaars)",
    "2026-12-26"
   ],
+  "=vanspilbergenstraat1323|2395": [
+   "MVA (Amsterdamse makelaars)",
+   "2026-12-29"
+  ],
   "=vanspilbergenstraat1461|2295": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -1180,6 +1192,10 @@
   "aalsmeerweg|2495": [
    "ViaDaan",
    "2026-12-23"
+  ],
+  "aalsmeerweg|2500": [
+   "MVA (Amsterdamse makelaars)",
+   "2026-12-29"
   ],
   "admiraalderuijterweg|2400": [
    "MVA (Amsterdamse makelaars)",
@@ -1653,6 +1669,10 @@
    "LIV Residential",
    "2026-12-23"
   ],
+  "juliuspergerstraat|2400": [
+   "Koops Makelaardij",
+   "2026-12-29"
+  ],
   "kanaalstraat|2250": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -1804,6 +1824,10 @@
   "vanspilbergenstraat|2355": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-26"
+  ],
+  "vanspilbergenstraat|2395": [
+   "MVA (Amsterdamse makelaars)",
+   "2026-12-29"
   ],
   "vanspilbergenstraat|2400": [
    "LIV Residential",
