@@ -135,7 +135,7 @@
   "LIV Residential": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-29",
-   "status": "fout: ReadTimeout (timed out)"
+   "status": "werkt"
   },
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
@@ -211,7 +211,7 @@
   "ViaDaan": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-28",
-   "pauze_tot": 1798556582,
+   "pauze_tot": 1798642982,
    "status": "geweigerd: site geeft 403"
   },
   "WoonZeker": {
@@ -232,8 +232,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-29",
-  "nieuw": 7,
-  "rondes": 7
+  "nieuw": 8,
+  "rondes": 8
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-29",
@@ -331,7 +331,8 @@
   "https://ikwilhuren.nu/object/amsterdam-1096dt-35-lindenhoeveweg-51ab2ab3568636f630c252c266dfd879/": "2026-12-29",
   "https://ikwilhuren.nu/object/amsterdam-1096gk-14-welnapad-ae3e4a709808ea67dc85e7b695c3430a/": "2026-12-28",
   "https://ikwilhuren.nu/object/amsterdam-1096gk-36-welnapad-056f0332ccc0e28fd13b72b1963602ad/": "2026-12-28",
-  "https://ikwilhuren.nu/object/amsterdam-1098xa-395-carolina-macgillavrylaan-afd57f09fb87de032916bf1f6f2a1cfd/": "2026-12-28",
+  "https://ikwilhuren.nu/object/amsterdam-1098xa-395-carolina-macgillavrylaan-afd57f09fb87de032916bf1f6f2a1cfd/": "2026-12-29",
+  "https://ikwilhuren.nu/object/amsterdam-1098xa-419-carolina-macgillavrylaan-a94f0393e4764acb7d18a6b8394b7e90/": "2026-12-29",
   "https://interhouse.nl/vastgoed/huur/amsterdam/appartement/professor-j-h-gunningstraat/": "2026-12-29",
   "https://jlgrealestate.com/woningen/huur/amsterdam/hudsonstraat-97h/": "2026-12-24",
   "https://jlgrealestate.com/woningen/huur/amsterdam/wibautstraat-180f/": "2026-12-29",
@@ -631,6 +632,10 @@
    "MVGM (ikwilhuren.nu)",
    "2026-12-28"
   ],
+  "=carolinamacgillavrylaan419|1700": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-29"
+  ],
   "=churchilllaan99b|2395": [
    "Vesteda",
    "2026-12-23"
@@ -918,6 +923,10 @@
   "=jorisivensplein80|2175": [
    "LIV Residential",
    "2026-12-23"
+  ],
+  "=jorisivensplein80|2275": [
+   "LIV Residential",
+   "2026-12-29"
   ],
   "=kanaalstraat152h|2250": [
    "MVA (Amsterdamse makelaars)",
@@ -1238,6 +1247,10 @@
   "appartementcarolinamacgillavrylaan|1550": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-28"
+  ],
+  "appartementcarolinamacgillavrylaan|1700": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-29"
   ],
   "appartementdrhcolijnstraat|1845": [
    "MVGM (ikwilhuren.nu)",
@@ -1698,6 +1711,10 @@
   "jorisivensplein|2175": [
    "LIV Residential",
    "2026-12-23"
+  ],
+  "jorisivensplein|2275": [
+   "LIV Residential",
+   "2026-12-29"
   ],
   "juliuspergerstraat|2400": [
    "Koops Makelaardij",
