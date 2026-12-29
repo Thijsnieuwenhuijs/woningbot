@@ -14,7 +14,8 @@
   "https://roofz.eu/huur/woningen/jan-van-galenstraat-514": "2026-12-28",
   "https://roofz.eu/huur/woningen/jan-van-galenstraat-588": "2026-12-29",
   "https://www.amsterdamhousing.com/en/amsterdam/veerstraat/6b32633cb3071b0007c7f315": "2026-12-29",
-  "https://www.rotsvast.nl/huren/haarlemmer-houttuinen-amsterdam-h102601295/": "2026-12-29"
+  "https://www.rotsvast.nl/huren/haarlemmer-houttuinen-amsterdam-h102601295/": "2026-12-29",
+  "https://www.rotsvast.nl/huren/jacob-van-lennepkade-amsterdam-h102601324/": "2026-12-29"
  },
  "bronnen": {
   "'t Huys Makelaardij": {
@@ -232,8 +233,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-29",
-  "nieuw": 8,
-  "rondes": 8
+  "nieuw": 9,
+  "rondes": 9
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-29",
@@ -405,6 +406,7 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-29",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-29",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2026-12-29",
@@ -438,7 +440,7 @@
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2026-12-29",
   "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601310/": "2026-12-29",
   "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601320/": "2026-12-29",
-  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-27",
+  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-29",
   "https://www.rotsvast.nl/huren/gerard-doustraat-amsterdam-h102601318/": "2026-12-29",
   "https://www.rotsvast.nl/huren/wolbrantskerkweg-amsterdam-h102601082/": "2026-12-29",
   "https://www.thuysmakelaardij.nl/nl/woningaanbod/woning/amsterdam/wilhelminastraat-42-1/6b068d30b5a086f16403be9d": "2026-12-29",
@@ -494,6 +496,7 @@
   "Hiraistraat": 1101,
   "Imogirituin": 1019,
   "J.p. Kloosstraat": 1022,
+  "Jacob Van Lennepkade Amsterdam H102601324": 1054,
   "James Wattstraat": 1097,
   "Jan van Galenstraat": 1051,
   "Jan van Riebeekstraat": 1057,
@@ -860,6 +863,10 @@
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
   ],
+  "=jacobvanlennepkadeh102601324|2450": [
+   "Rotsvast",
+   "2026-12-29"
+  ],
   "=janevertsenstraat1072|2150": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -1075,6 +1082,10 @@
   "=solitudolaan274|1755": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-25"
+  ],
+  "=spaklerweg12c134|1795": [
+   "vb&t",
+   "2026-12-29"
   ],
   "=spaklerweg12c159|1516": [
    "vb&t",
@@ -1652,6 +1663,10 @@
    "LIV Residential",
    "2026-12-23"
   ],
+  "jacobvanlennepkadeh|2450": [
+   "Rotsvast",
+   "2026-12-29"
+  ],
   "jacobvanlennepkade|2500": [
    "MVA (Amsterdamse makelaars)",
    "2026-12-23"
@@ -1839,6 +1854,10 @@
   "spaklerweg|1516": [
    "vb&t",
    "2026-12-23"
+  ],
+  "spaklerweg|1795": [
+   "vb&t",
+   "2026-12-29"
   ],
   "staringstraat|2300": [
    "Grand Relocation",
