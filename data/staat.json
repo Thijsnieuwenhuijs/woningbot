@@ -63,7 +63,7 @@
    "browser_geprobeerd": "2026-12-28",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-29",
-   "status": "fout: ConnectTimeout (timed out)"
+   "status": "werkt"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -141,7 +141,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-29",
-   "status": "fout: ConnectionError (unreachable)"
+   "status": "werkt"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -231,10 +231,10 @@
   }
  },
  "dag": {
-  "afgesloten": false,
+  "afgesloten": true,
   "datum": "2026-12-29",
-  "nieuw": 10,
-  "rondes": 10
+  "nieuw": 11,
+  "rondes": 11
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-29",
@@ -344,6 +344,7 @@
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/august-allebeplein-81-1062ab-amsterdam": "2026-12-29",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/bolestein-144-1081cz-amsterdam": "2026-12-29",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/bolestein-282-1081ec-amsterdam": "2026-12-29",
+  "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/daguerrestraat-33-amsterdam": "2026-12-29",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/faas-wilkesstraat-163-c-1095md-amsterdam": "2026-12-29",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/ijburglaan-635-amsterdam": "2026-12-24",
   "https://livresidential.nl/huurwoningen/amsterdam/amsterdam/ijburglaan-711-amsterdam": "2026-12-29",
@@ -485,6 +486,7 @@
   "Ceramiquelaan": 1031,
   "Churchill-laan": 1078,
   "Cornelis Van Rijplantsoen": 1063,
+  "Daguerrestraat": 1087,
   "De Boelelaan": 1082,
   "Eerste Atjehstraat": 1094,
   "Elzenhagensingel": 1022,
@@ -643,6 +645,10 @@
   "=churchilllaan99b|2395": [
    "Vesteda",
    "2026-12-23"
+  ],
+  "=daguerrestraat33|2200": [
+   "LIV Residential",
+   "2026-12-29"
   ],
   "=danielgoedkoopstraat17|2150": [
    "MVA (Amsterdamse makelaars)",
@@ -1487,6 +1493,10 @@
   "cornelisvanrijplantsoen|2450": [
    "Amsterdam Housing",
    "2026-12-23"
+  ],
+  "daguerrestraat|2200": [
+   "LIV Residential",
+   "2026-12-29"
   ],
   "danielgoedkoopstraat|2150": [
    "MVA (Amsterdamse makelaars)",
