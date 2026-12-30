@@ -2,7 +2,7 @@
  "afgevallen": {
   "https://househunting.nl/woningaanbod/bc93207e-3076-438c-83c4-e76f526b4cf2-van-bossestraat-amsterdam/": "2026-12-30",
   "https://househunting.nl/woningaanbod/da235b06-3f43-4129-9a91-3c1e99dc82d0-jan-van-galenstraat-amsterdam/": "2026-12-30",
-  "https://ikwilhuren.nu/object/amsterdam-1019wn-116-r-j-h-fortuynplein-02a2ddfd15babe3b11d99995bc211e95/": "2026-12-28",
+  "https://ikwilhuren.nu/object/amsterdam-1019wn-116-r-j-h-fortuynplein-02a2ddfd15babe3b11d99995bc211e95/": "2026-12-30",
   "https://mva.nl/huur/woningen/eerste-oosterparkstraat-86-m": "2026-12-26",
   "https://mva.nl/huur/woningen/faas-wilkesstraat-409": "2026-12-30",
   "https://mva.nl/huur/woningen/jan-evertsenstraat-38-3": "2026-12-29",
@@ -234,8 +234,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-30",
-  "nieuw": 1,
-  "rondes": 6
+  "nieuw": 2,
+  "rondes": 7
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-30",
@@ -261,6 +261,7 @@
   "https://ik-zoek.de-alliantie.nl/huren/amsterdam/scheldestraat-78-2": "2026-12-24",
   "https://ik-zoek.de-alliantie.nl/huren/amsterdam/tweede-jan-steenstraat-80-1": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1014bg-10-c8-molenwerf-ppl-98-844cb313acf4cd502d6c533b36e49d76/": "2026-12-29",
+  "https://ikwilhuren.nu/object/amsterdam-1014bg-10-e1-molenwerf-ppl-89-b35cde4fe9272036911aa1facd12a38d/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-b3-plantage-middenlaan-c0ae4d5da0c47d9330b9c5c7c39d4734/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-b4-plantage-middenlaan-6b0ba768ac0440109391eaeef40d2ba0/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-c15-plantage-middenlaan-3ba5f147652da38699f85468947c078d/": "2026-12-29",
@@ -270,7 +271,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1019se-616-javakade-10fbf23a06b77d8aa940d0bfe536b029/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1019wc-150-stuurmankade-06c62acb69c6f2065a043b2276c4f966/": "2026-12-29",
   "https://ikwilhuren.nu/object/amsterdam-1019wj-49-r-j-h-fortuynstraat-b54fbef5b53f2d9a86e534b30625a5d4/": "2026-12-30",
-  "https://ikwilhuren.nu/object/amsterdam-1019wj-61-r-j-h-fortuynstraat-06aaa6daed87fab1579781cabc279236/": "2026-12-28",
+  "https://ikwilhuren.nu/object/amsterdam-1019wj-61-r-j-h-fortuynstraat-06aaa6daed87fab1579781cabc279236/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1019wk-107-r-j-h-fortuynstraat-08c456500f2c71ab6213108c04c26046/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1019wk-147-r-j-h-fortuynstraat-6e780c924f78650f465d6cf974906a58/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1019wl-92-r-j-h-fortuynplein-00c4d14dc4d17e8caf4240574b5156a7/": "2026-12-30",
@@ -305,12 +306,12 @@
   "https://ikwilhuren.nu/object/amsterdam-1057nl-88-staalmeesterslaan-425bb0737d2096d3ab6497ab3d4f3b1d/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1061mb-61-rinus-michelslaan-81e1a8d80bf68bbddc5821cb0dda1db1/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1062ks-430-koningin-wilhelminaplein-df1fa85cfc8fff1fe5121b47de97421e/": "2026-12-30",
-  "https://ikwilhuren.nu/object/amsterdam-1066hp-46-oostakkerstraat-367a6a29ea0dee33fc50ad635c93a10b/": "2026-12-29",
+  "https://ikwilhuren.nu/object/amsterdam-1066hp-46-oostakkerstraat-367a6a29ea0dee33fc50ad635c93a10b/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1066jc-145-bastenakenstraat-7525b26a9007af252df31e89b955c569/": "2026-12-29",
   "https://ikwilhuren.nu/object/amsterdam-1066ne-206-hamontstraat-4e65f38b302eef8e36f496d020b4e4b9/": "2026-12-29",
-  "https://ikwilhuren.nu/object/amsterdam-1067cp-382-dr-h-colijnstraat-f4a0996be2c7aefc8dc44c6ef82ecbe3/": "2026-12-29",
-  "https://ikwilhuren.nu/object/amsterdam-1076ck-175-stadionplein-378752472660115cc7a34cbd9d477758/": "2026-12-29",
-  "https://ikwilhuren.nu/object/amsterdam-1076dm-66-hestiastraat-eef20513d65f16054c78ccbabf156cf8/": "2026-12-29",
+  "https://ikwilhuren.nu/object/amsterdam-1067cp-382-dr-h-colijnstraat-f4a0996be2c7aefc8dc44c6ef82ecbe3/": "2026-12-30",
+  "https://ikwilhuren.nu/object/amsterdam-1076ck-175-stadionplein-378752472660115cc7a34cbd9d477758/": "2026-12-30",
+  "https://ikwilhuren.nu/object/amsterdam-1076dm-66-hestiastraat-eef20513d65f16054c78ccbabf156cf8/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1076dp-113-afroditekade-82f4d16233684f42b3a67e2e5751f8cf/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1076dp-85-afroditekade-914f9c2ac7076671f2d8ffa87d3dfc26/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1076dt-143-eosstraat-4a925ff2f24f723ee6b85c770b19d85e/": "2026-12-30",
@@ -318,8 +319,8 @@
   "https://ikwilhuren.nu/object/amsterdam-1078kl-28-c-wielingenstraat-73350637a2b5fc24682bb52b4b686f5c/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1078kl-28-j-wielingenstraat-ca6f2127274ca2cbd38a195bea05ebdf/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1078kl-30-r-wielingenstraat-f0f8b9f9e8ee8ee70248fe0b057148ac/": "2026-12-30",
-  "https://ikwilhuren.nu/object/amsterdam-1078xp-65-f-volkerakstraat-e3989ea053caf8c7b20254b7a44a7ff7/": "2026-12-29",
-  "https://ikwilhuren.nu/object/amsterdam-1086va-265-haringbuisdijk-60f427102458dfdd731ce17f9ea97d46/": "2026-12-29",
+  "https://ikwilhuren.nu/object/amsterdam-1078xp-65-f-volkerakstraat-e3989ea053caf8c7b20254b7a44a7ff7/": "2026-12-30",
+  "https://ikwilhuren.nu/object/amsterdam-1086va-265-haringbuisdijk-60f427102458dfdd731ce17f9ea97d46/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1086va-289-haringbuisdijk-84b9efd40c214ad44dc5a5d9e17b514f/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1086va-371-haringbuisdijk-38b62d54fef0dd60b9d471a3841f197a/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1086va-701-haringbuisdijk-2a59a4954562a3ce0acadd4ce265dfde/": "2026-12-28",
@@ -327,10 +328,10 @@
   "https://ikwilhuren.nu/object/amsterdam-1086va-845-haringbuisdijk-abd8fde290f35804c4aaf53d61243d5c/": "2026-12-29",
   "https://ikwilhuren.nu/object/amsterdam-1086va-851-haringbuisdijk-e462bd320bbdb8f1e55ab2a9837ff002/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1086va-909-haringbuisdijk-dafce730e10cd59484b49103f93c84c4/": "2026-12-30",
-  "https://ikwilhuren.nu/object/amsterdam-1095mp-206-eef-kamerbeekstraat-c6b96456c6f8cad17c9807f8a77f3df7/": "2026-12-29",
+  "https://ikwilhuren.nu/object/amsterdam-1095mp-206-eef-kamerbeekstraat-c6b96456c6f8cad17c9807f8a77f3df7/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1095pg-365-olga-de-haasstraat-d0bedbbfd906d2e01b01e3f11f7d0816/": "2026-12-29",
   "https://ikwilhuren.nu/object/amsterdam-1095pg-445-olga-de-haasstraat-38b846f94a4f0d719f7ad6928ad2fece/": "2026-12-29",
-  "https://ikwilhuren.nu/object/amsterdam-1096ds-274-solitudolaan-91b00991ebabf560c2025138fc55a44e/": "2026-12-28",
+  "https://ikwilhuren.nu/object/amsterdam-1096ds-274-solitudolaan-91b00991ebabf560c2025138fc55a44e/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1096dt-35-lindenhoeveweg-51ab2ab3568636f630c252c266dfd879/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1096gk-14-welnapad-ae3e4a709808ea67dc85e7b695c3430a/": "2026-12-28",
   "https://ikwilhuren.nu/object/amsterdam-1096gk-36-welnapad-056f0332ccc0e28fd13b72b1963602ad/": "2026-12-28",
@@ -989,6 +990,10 @@
    "Eefje Voogd",
    "2026-12-23"
   ],
+  "=molenwerfppl8910e1|2060": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-30"
+  ],
   "=molenwerfppl9810c8|1950": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-25"
@@ -1348,6 +1353,10 @@
   "appartementmolenwerfppl|1950": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-25"
+  ],
+  "appartementmolenwerfppl|2060": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-30"
   ],
   "appartementolgadehaasstraat|1294": [
    "MVGM (ikwilhuren.nu)",
