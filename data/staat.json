@@ -66,7 +66,7 @@
    "browser_geprobeerd": "2026-12-28",
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-31",
-   "status": "werkt"
+   "status": "fout: ConnectTimeout (timed out)"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -144,7 +144,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-31",
-   "status": "werkt"
+   "status": "fout: ConnectionError (unreachable)"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -237,10 +237,11 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-31",
-  "nieuw": 2,
-  "rondes": 3
+  "nieuw": 3,
+  "rondes": 4
  },
  "gemeld": {
+  "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b30": "2026-12-31",
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-31",
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-c1": "2026-12-31",
   "https://codomo.eu/homes/nl/en/amsterdam/europahuis/james-wattstraat-77g24": "2026-12-23",
@@ -415,7 +416,7 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hammarbystraat-274": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-31",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-31",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-30",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-31",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134": "2026-12-31",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-31",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-30",
@@ -1047,6 +1048,10 @@
   "=oostakkerstraat46|1846": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-25"
+  ],
+  "=overschiestraat170b30|1720": [
+   "Holland2Stay (Codomo)",
+   "2026-12-31"
   ],
   "=overschiestraat170b42|1990": [
    "Holland2Stay (Codomo)",
@@ -1883,6 +1888,10 @@
   "osdorperban|2250": [
    "Amsterdam Housing",
    "2026-12-23"
+  ],
+  "overschiestraat|1720": [
+   "Holland2Stay (Codomo)",
+   "2026-12-31"
   ],
   "overschiestraat|1990": [
    "Holland2Stay (Codomo)",
