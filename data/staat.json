@@ -237,8 +237,8 @@
  "dag": {
   "afgesloten": false,
   "datum": "2026-12-31",
-  "nieuw": 1,
-  "rondes": 2
+  "nieuw": 2,
+  "rondes": 3
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b42": "2026-12-31",
@@ -264,7 +264,7 @@
   "https://ik-zoek.de-alliantie.nl/huren/amsterdam/scheldestraat-78-2": "2026-12-24",
   "https://ik-zoek.de-alliantie.nl/huren/amsterdam/tweede-jan-steenstraat-80-1": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1014bg-10-c8-molenwerf-ppl-98-844cb313acf4cd502d6c533b36e49d76/": "2026-12-29",
-  "https://ikwilhuren.nu/object/amsterdam-1014bg-10-e1-molenwerf-ppl-89-b35cde4fe9272036911aa1facd12a38d/": "2026-12-30",
+  "https://ikwilhuren.nu/object/amsterdam-1014bg-10-e1-molenwerf-ppl-89-b35cde4fe9272036911aa1facd12a38d/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-b3-plantage-middenlaan-c0ae4d5da0c47d9330b9c5c7c39d4734/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-b4-plantage-middenlaan-6b0ba768ac0440109391eaeef40d2ba0/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1018dh-54-c15-plantage-middenlaan-3ba5f147652da38699f85468947c078d/": "2026-12-29",
@@ -309,6 +309,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1057nl-88-staalmeesterslaan-425bb0737d2096d3ab6497ab3d4f3b1d/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1061mb-61-rinus-michelslaan-81e1a8d80bf68bbddc5821cb0dda1db1/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1062ks-430-koningin-wilhelminaplein-df1fa85cfc8fff1fe5121b47de97421e/": "2026-12-30",
+  "https://ikwilhuren.nu/object/amsterdam-1062ks-540-koningin-wilhelminaplein-59a28708f53cf15534c7afaf8e8d631c/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1066hp-46-oostakkerstraat-367a6a29ea0dee33fc50ad635c93a10b/": "2026-12-30",
   "https://ikwilhuren.nu/object/amsterdam-1066jc-145-bastenakenstraat-7525b26a9007af252df31e89b955c569/": "2026-12-29",
   "https://ikwilhuren.nu/object/amsterdam-1066ne-206-hamontstraat-4e65f38b302eef8e36f496d020b4e4b9/": "2026-12-29",
@@ -408,12 +409,12 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2026-12-31",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-30",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2026-12-31",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3l2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3m2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hammarbystraat-274": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-30",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-30",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2026-12-31",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2026-12-31",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2026-12-30",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134": "2026-12-31",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2026-12-31",
@@ -966,6 +967,10 @@
   "=koninginwilhelminaplein430|1845": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-25"
+  ],
+  "=koninginwilhelminaplein540|2040": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-31"
   ],
   "=konwilhelminaplein29e13|932": [
    "Holland2Stay (Codomo)",
@@ -1582,6 +1587,10 @@
   "eengezinswoningkoninginwilhelminaplein|1845": [
    "MVGM (ikwilhuren.nu)",
    "2026-12-23"
+  ],
+  "eengezinswoningkoninginwilhelminaplein|2040": [
+   "MVGM (ikwilhuren.nu)",
+   "2026-12-31"
   ],
   "eengezinswoningoostakkerstraat|1846": [
    "MVGM (ikwilhuren.nu)",
