@@ -218,7 +218,7 @@
   "ViaDaan": {
    "gestart": "2026-12-23",
    "laatst_ok": "2026-12-28",
-   "pauze_tot": 1798815791,
+   "pauze_tot": 1798905769,
    "status": "geweigerd: site geeft 403",
    "stilte_gemeld": true
   },
@@ -241,7 +241,7 @@
   "afgesloten": false,
   "datum": "2027-01-01",
   "nieuw": 1,
-  "rondes": 8
+  "rondes": 9
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b30": "2027-01-01",
