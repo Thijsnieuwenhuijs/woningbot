@@ -20,7 +20,7 @@
   "https://roofz.eu/huur/woningen/nieuwe-osdorpergracht-428-c": "2027-01-01",
   "https://www.amsterdamhousing.com/en/amsterdam/veerstraat/6b32633cb3071b0007c7f315": "2026-12-31",
   "https://www.rotsvast.nl/huren/haarlemmer-houttuinen-amsterdam-h102601295/": "2026-12-29",
-  "https://www.rotsvast.nl/huren/jacob-van-lennepkade-amsterdam-h102601324/": "2026-12-31"
+  "https://www.rotsvast.nl/huren/jacob-van-lennepkade-amsterdam-h102601324/": "2027-01-01"
  },
  "bronnen": {
   "'t Huys Makelaardij": {
@@ -68,7 +68,7 @@
    "browser_geprobeerd": "2027-01-01",
    "gestart": "2026-12-23",
    "laatst_ok": "2027-01-01",
-   "status": "leeg"
+   "status": "werkt"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -146,7 +146,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2027-01-01",
-   "status": "fout: ConnectionError (unreachable)"
+   "status": "werkt"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -241,7 +241,7 @@
   "afgesloten": false,
   "datum": "2027-01-01",
   "nieuw": 1,
-  "rondes": 6
+  "rondes": 7
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b30": "2027-01-01",
@@ -458,7 +458,7 @@
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2027-01-01",
   "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601310/": "2026-12-29",
   "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601320/": "2026-12-29",
-  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2026-12-31",
+  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2027-01-01",
   "https://www.rotsvast.nl/huren/gerard-doustraat-amsterdam-h102601318/": "2027-01-01",
   "https://www.rotsvast.nl/huren/wolbrantskerkweg-amsterdam-h102601082/": "2026-12-29",
   "https://www.thuysmakelaardij.nl/nl/woningaanbod/woning/amsterdam/wilhelminastraat-42-1/6b068d30b5a086f16403be9d": "2027-01-01",
