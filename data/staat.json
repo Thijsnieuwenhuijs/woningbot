@@ -65,10 +65,10 @@
    "status": "werkt"
   },
   "Eefje Voogd": {
-   "browser_geprobeerd": "2027-01-01",
+   "browser_geprobeerd": "2027-01-02",
    "gestart": "2026-12-23",
    "laatst_ok": "2027-01-02",
-   "status": "werkt"
+   "status": "leeg"
   },
   "Expat Housing": {
    "gestart": "2026-12-23",
@@ -146,7 +146,7 @@
   "MVA (Amsterdamse makelaars)": {
    "gestart": "2026-12-23",
    "laatst_ok": "2027-01-02",
-   "status": "werkt"
+   "status": "fout: ConnectionError (unreachable)"
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
@@ -240,7 +240,7 @@
   "afgesloten": false,
   "datum": "2027-01-02",
   "nieuw": 0,
-  "rondes": 3
+  "rondes": 4
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b30": "2027-01-02",
@@ -421,7 +421,7 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hammarbystraat-274": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2027-01-02",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2027-01-01",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-30",
