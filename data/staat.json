@@ -20,7 +20,7 @@
   "https://roofz.eu/huur/woningen/nieuwe-osdorpergracht-428-c": "2027-01-02",
   "https://www.amsterdamhousing.com/en/amsterdam/veerstraat/6b32633cb3071b0007c7f315": "2026-12-31",
   "https://www.rotsvast.nl/huren/haarlemmer-houttuinen-amsterdam-h102601295/": "2026-12-29",
-  "https://www.rotsvast.nl/huren/jacob-van-lennepkade-amsterdam-h102601324/": "2027-01-01"
+  "https://www.rotsvast.nl/huren/jacob-van-lennepkade-amsterdam-h102601324/": "2027-01-02"
  },
  "bronnen": {
   "'t Huys Makelaardij": {
@@ -240,7 +240,7 @@
   "afgesloten": false,
   "datum": "2027-01-02",
   "nieuw": 0,
-  "rondes": 2
+  "rondes": 3
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b30": "2027-01-02",
@@ -308,7 +308,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1043ch-282-heathrowstraat-6e98686432eea0f7aba3edb1ae9e77db/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1043ch-288-heathrowstraat-b74fb091d4ed131e5f2eacc9373360cb/": "2026-12-27",
   "https://ikwilhuren.nu/object/amsterdam-1043ch-310-heathrowstraat-9aa64a7b494a2c6549d87d26e3875aea/": "2026-12-28",
-  "https://ikwilhuren.nu/object/amsterdam-1043ch-76-heathrowstraat-58467391f88bd8fdcff9c5706c61d654/": "2026-12-29",
+  "https://ikwilhuren.nu/object/amsterdam-1043ch-76-heathrowstraat-58467391f88bd8fdcff9c5706c61d654/": "2027-01-02",
   "https://ikwilhuren.nu/object/amsterdam-1043nz-257-f-radarweg-c215f21065a1ecd99c74d66dbdad125d/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1057ng-3-staalmeesterslaan-c9f282decdb444b386eef9d940bc654e/": "2026-12-28",
   "https://ikwilhuren.nu/object/amsterdam-1057nl-88-staalmeesterslaan-425bb0737d2096d3ab6497ab3d4f3b1d/": "2026-12-31",
@@ -321,7 +321,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1067cp-382-dr-h-colijnstraat-f4a0996be2c7aefc8dc44c6ef82ecbe3/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1076ck-175-stadionplein-378752472660115cc7a34cbd9d477758/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1076dm-66-hestiastraat-eef20513d65f16054c78ccbabf156cf8/": "2026-12-31",
-  "https://ikwilhuren.nu/object/amsterdam-1076dp-113-afroditekade-82f4d16233684f42b3a67e2e5751f8cf/": "2026-12-31",
+  "https://ikwilhuren.nu/object/amsterdam-1076dp-113-afroditekade-82f4d16233684f42b3a67e2e5751f8cf/": "2027-01-02",
   "https://ikwilhuren.nu/object/amsterdam-1076dp-85-afroditekade-914f9c2ac7076671f2d8ffa87d3dfc26/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1076dt-143-eosstraat-4a925ff2f24f723ee6b85c770b19d85e/": "2027-01-02",
   "https://ikwilhuren.nu/object/amsterdam-1078kl-26-e-wielingenstraat-a44c188a87c5cfc446762c9c92cf4604/": "2026-12-31",
@@ -415,12 +415,12 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2027-01-02",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2027-01-01",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3l2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3m2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hammarbystraat-274": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2027-01-01",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2027-01-01",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2027-01-02",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2027-01-01",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2027-01-02",
@@ -457,7 +457,7 @@
   "https://www.rappange.com/rokin-32-1-amsterdam-93708314eba85a9b884f77895eb8078f6fe600": "2027-01-02",
   "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601310/": "2026-12-29",
   "https://www.rotsvast.nl/huren/ariana-nozemanstraat-amsterdam-h102601320/": "2026-12-29",
-  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2027-01-01",
+  "https://www.rotsvast.nl/huren/burmandwarsstraat-amsterdam-h102601323/": "2027-01-02",
   "https://www.rotsvast.nl/huren/gerard-doustraat-amsterdam-h102601318/": "2027-01-02",
   "https://www.rotsvast.nl/huren/wolbrantskerkweg-amsterdam-h102601082/": "2026-12-29",
   "https://www.thuysmakelaardij.nl/nl/woningaanbod/woning/amsterdam/wilhelminastraat-42-1/6b068d30b5a086f16403be9d": "2027-01-02",
