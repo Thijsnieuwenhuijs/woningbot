@@ -83,8 +83,8 @@
   "Grand Relocation": {
    "browser_geprobeerd": "2027-01-02",
    "gestart": "2026-12-23",
-   "laatst_ok": "2027-01-01",
-   "status": "leeg"
+   "laatst_ok": "2027-01-02",
+   "status": "werkt"
   },
   "Het Stadshuis": {
    "gestart": "2026-12-23",
@@ -150,9 +150,8 @@
   },
   "MVGM (ikwilhuren.nu)": {
    "gestart": "2026-12-23",
-   "laatst_ok": "2026-12-31",
-   "pauze_tot": 1798876995,
-   "status": "geweigerd: site geeft 403"
+   "laatst_ok": "2027-01-02",
+   "status": "werkt"
   },
   "MaxxHuren": {
    "browser_geprobeerd": "2026-12-23",
@@ -241,7 +240,7 @@
   "afgesloten": false,
   "datum": "2027-01-02",
   "nieuw": 0,
-  "rondes": 1
+  "rondes": 2
  },
  "gemeld": {
   "https://codomo.eu/homes/nl/en/amsterdam/7even/overschiestraat-170-b30": "2027-01-02",
@@ -324,7 +323,7 @@
   "https://ikwilhuren.nu/object/amsterdam-1076dm-66-hestiastraat-eef20513d65f16054c78ccbabf156cf8/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1076dp-113-afroditekade-82f4d16233684f42b3a67e2e5751f8cf/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1076dp-85-afroditekade-914f9c2ac7076671f2d8ffa87d3dfc26/": "2026-12-31",
-  "https://ikwilhuren.nu/object/amsterdam-1076dt-143-eosstraat-4a925ff2f24f723ee6b85c770b19d85e/": "2026-12-31",
+  "https://ikwilhuren.nu/object/amsterdam-1076dt-143-eosstraat-4a925ff2f24f723ee6b85c770b19d85e/": "2027-01-02",
   "https://ikwilhuren.nu/object/amsterdam-1078kl-26-e-wielingenstraat-a44c188a87c5cfc446762c9c92cf4604/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1078kl-28-c-wielingenstraat-73350637a2b5fc24682bb52b4b686f5c/": "2026-12-31",
   "https://ikwilhuren.nu/object/amsterdam-1078kl-28-j-wielingenstraat-ca6f2127274ca2cbd38a195bea05ebdf/": "2026-12-31",
@@ -415,7 +414,7 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-561": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-595": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-ceramiquelaan-667": "2026-12-23",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2027-01-01",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-116": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-gaasterlandstraat-182": "2027-01-01",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3l2": "2026-12-23",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-grasweg-3m2": "2026-12-23",
@@ -423,10 +422,10 @@
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hart-nibbrigstraat-34": "2027-01-01",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a178": "2027-01-01",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-hiraistraat-6a205": "2027-01-01",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134": "2027-01-01",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2027-01-01",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134": "2027-01-02",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12c159": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-westerdoksdijk-269d": "2026-12-30",
-  "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2027-01-01",
+  "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-64w": "2027-01-02",
   "https://vbtverhuurmakelaars.nl/woning/amsterdam-wibautstraat-68a": "2026-12-28",
   "https://viadaan.nl/aanbod/aalsmeerweg-amsterdam-h101331860": "2026-12-28",
   "https://www.123wonen.nl/huur/amsterdam/flat+galerij-portiek/nida+senffstraat-3645-14": "2026-12-28",
@@ -440,15 +439,15 @@
   "https://www.amsterdamhousing.com/en/amsterdam/zeeburgerdijk/6b1c15d8db65d00007b959b7": "2027-01-02",
   "https://www.amsterdamhousing.com/en/amsterdam/zuiderzeepark/6b1e8096db65d000072d54d8": "2026-12-23",
   "https://www.eefjevoogd.nl/en/houses/meerluchtlaan-62/": "2027-01-02",
-  "https://www.grandrelocation.nl/woning/amsterdam-bijlmerplein-H104975048954": "2027-01-01",
+  "https://www.grandrelocation.nl/woning/amsterdam-bijlmerplein-H104975048954": "2027-01-02",
   "https://www.grandrelocation.nl/woning/amsterdam-borssenburgstraat-H104975048955": "2026-12-28",
-  "https://www.grandrelocation.nl/woning/amsterdam-delflandplein-H104975048106": "2027-01-01",
+  "https://www.grandrelocation.nl/woning/amsterdam-delflandplein-H104975048106": "2027-01-02",
   "https://www.grandrelocation.nl/woning/amsterdam-eerste-constantijn-huygensstraat-H104975048943": "2026-12-29",
-  "https://www.grandrelocation.nl/woning/amsterdam-eerste-jan-steenstraat-H104975048427": "2027-01-01",
-  "https://www.grandrelocation.nl/woning/amsterdam-gerard-doustraat-H104974719692": "2027-01-01",
-  "https://www.grandrelocation.nl/woning/amsterdam-haarlemmermeerstraat-H104975048783": "2027-01-01",
+  "https://www.grandrelocation.nl/woning/amsterdam-eerste-jan-steenstraat-H104975048427": "2027-01-02",
+  "https://www.grandrelocation.nl/woning/amsterdam-gerard-doustraat-H104974719692": "2027-01-02",
+  "https://www.grandrelocation.nl/woning/amsterdam-haarlemmermeerstraat-H104975048783": "2027-01-02",
   "https://www.grandrelocation.nl/woning/amsterdam-ijdoornlaan-H104975048946": "2026-12-23",
-  "https://www.grandrelocation.nl/woning/amsterdam-orteliusstraat-H104975048951": "2027-01-01",
+  "https://www.grandrelocation.nl/woning/amsterdam-orteliusstraat-H104975048951": "2027-01-02",
   "https://www.grandrelocation.nl/woning/amsterdam-staringstraat-H104975048956": "2026-12-28",
   "https://www.grandrelocation.nl/woning/amsterdam-van-ostadestraat-H104975000861": "2026-12-24",
   "https://www.housingexperts.nl/woning/amsterdam-eemsstraat-H101381412": "2026-12-24",
